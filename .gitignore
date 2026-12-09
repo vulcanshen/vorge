@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+
+# 產出與重素材(輕量的 brief.yaml / decisions.md / cue-sheet.yaml 仍版控)
+projects/*/drafts/
+projects/*/assets/
+projects/*/renders/
+
+# 常見原始媒體
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.aiff
