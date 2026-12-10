@@ -1,0 +1,6 @@
+{
+  "name": "vorge",
+  "description": "Vorge: a harness that makes films about your product, from inside your product repo",
+  "owner": { "name": "vulcanshen" },
+  "plugins": [{ "name": "vorge", "source": "./" }]
+}
