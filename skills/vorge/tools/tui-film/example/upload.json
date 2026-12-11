@@ -1,0 +1,19 @@
+{
+ "about": "The made-up film's YouTube text. Install and the repo address come from handoff.json's product.",
+ "en": {
+  "title": "jotter: notes in the terminal",
+  "intro": ["A short look at jotter: finding a note by one word."],
+  "know": "After watching, you'll know:",
+  "points": ["how to find a note by a word in it"],
+  "install_note": "",
+  "repo_line": "More: {url}"
+ },
+ "zh": {
+  "title": "jotter：在終端機裡記筆記",
+  "intro": ["很短地看一下 jotter：用一個字找到筆記。"],
+  "know": "看完你會知道：",
+  "points": ["怎麼用筆記裡的一個字找到它"],
+  "install_note": "",
+  "repo_line": "更多說明：{url}"
+ }
+}

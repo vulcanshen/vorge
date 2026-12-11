@@ -1,0 +1,13 @@
+{
+ "about": "The made-up film's own settings: its name (in file names), its cues and upload text, the sandbox it is recorded in, the user's files that must not change, the made-up people.",
+ "name": "jotter-intro",
+ "cues": "cues.json",
+ "upload": "upload.json",
+ "sandbox": {
+  "shell": "zsh",
+  "enter": "source sandbox/env.sh && sh sandbox/mkdemo.sh $PWD/work/demo/notes >/dev/null && cd work/demo/notes && clear",
+  "replay_shell": "zsh -f"
+ },
+ "guard": ["~/.config/jotter/state.json"],
+ "people": ["Ada Example"]
+}

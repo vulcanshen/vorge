@@ -1,0 +1,17 @@
+{
+ "schema": 0,
+ "caller": {"name": "filled by hand (no series)", "version": ""},
+ "spec": {},
+ "product": {
+  "name": "jotter",
+  "owner": "example",
+  "version": "v1.0.0",
+  "binary": "jotter",
+  "tagline": "Notes in the terminal",
+  "url": "https://example.com/jotter",
+  "install": [
+   {"name": "Script", "name_zh": "安裝腳本", "platforms": ["macOS", "Linux"], "lines": ["curl -fsSL https://example.com/jotter/install.sh | sh"], "card": true}
+  ],
+  "requirements": "Needs a truecolor terminal."
+ }
+}

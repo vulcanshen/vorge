@@ -1,0 +1,103 @@
+{
+ "about": "The neutral look, used for every key a series' look (handoff.json spec.look) does not give.",
+ "terminal": {
+  "theme": "{ \"name\": \"neutral\", \"black\": \"#3a3a3a\", \"red\": \"#d75f5f\", \"green\": \"#87af87\", \"yellow\": \"#d7af5f\", \"blue\": \"#5f87af\", \"magenta\": \"#af87af\", \"cyan\": \"#5fafaf\", \"white\": \"#c6c6c6\", \"brightBlack\": \"#585858\", \"brightRed\": \"#ff8787\", \"brightGreen\": \"#afd7af\", \"brightYellow\": \"#ffd787\", \"brightBlue\": \"#87afd7\", \"brightMagenta\": \"#d7afd7\", \"brightCyan\": \"#87d7d7\", \"brightWhite\": \"#eeeeee\", \"background\": \"#121212\", \"foreground\": \"#d0d0d0\", \"selection\": \"#444444\", \"cursor\": \"#d0d0d0\" }",
+  "font": "Menlo",
+  "font_size": 22,
+  "padding": 24,
+  "min_rows": 24,
+  "take_h": 1000,
+  "bg": "#121212"
+ },
+ "page": {
+  "font": "Menlo",
+  "colors": {
+   "bg": "#080808",
+   "gold": "#e0b050",
+   "accent": "#8aa8d8",
+   "fg": "#ececec",
+   "muted": "#a0a0a0"
+  },
+  "step_colors": {
+   "page": [
+    10,
+    10,
+    10
+   ],
+   "pageLine": [
+    200,
+    200,
+    200
+   ],
+   "blueD": [
+    24,
+    30,
+    44
+   ],
+   "blue": [
+    90,
+    110,
+    160
+   ],
+   "accent": [
+    138,
+    168,
+    216
+   ],
+   "greenD": [
+    20,
+    36,
+    28
+   ],
+   "green": [
+    90,
+    170,
+    120
+   ],
+   "fg": [
+    236,
+    236,
+    236
+   ],
+   "greenDim": [
+    18,
+    30,
+    24
+   ],
+   "greenLit": [
+    36,
+    80,
+    56
+   ],
+   "greenLine": [
+    160,
+    210,
+    180
+   ],
+   "muted": [
+    160,
+    160,
+    160
+   ]
+  }
+ },
+ "fonts": {},
+ "narration": {
+  "markup": null
+ },
+ "mix": {
+  "voice_lufs": -17,
+  "master_lufs": -16,
+  "limit": 0.89
+ },
+ "upload": {
+  "family_line": {},
+  "outro_chapter": {
+   "en": "Ending",
+   "zh": "片尾"
+  }
+ },
+ "realdata": {
+  "allowed": []
+ }
+}
