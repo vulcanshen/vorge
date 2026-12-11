@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" font-family="sans-serif">
+  <!-- 樣板:一個項目的四個狀態。顏色、字型、尺寸由呼叫者的規範決定;這裡只定形狀與相對比例。 -->
+  <rect width="1200" height="260" fill="#111"/>
+  <g font-size="14" fill="#999"><text x="40" y="40">1 還沒講到:圓圈加數字</text><text x="330" y="40">2 正在講:展開成膠囊</text><text x="660" y="40">3 做完的那一刻:數字換成勾</text><text x="990" y="40">4 做完之後:收回圓圈</text></g>
+  <circle cx="80" cy="130" r="20" fill="none" stroke="#6a8cff" stroke-width="2"/><text x="80" y="136" text-anchor="middle" font-size="18" fill="#6a8cff">1</text>
+  <rect x="330" y="110" width="234" height="40" rx="20" fill="#16224a" stroke="#6a8cff" stroke-width="2"/><circle cx="352" cy="130" r="13" fill="#3b6bff"/><text x="352" y="135" text-anchor="middle" font-size="14" fill="#fff">1</text><text x="376" y="136" font-size="18" fill="#fff">項目的名字</text>
+  <rect x="660" y="94" width="300" height="72" rx="36" fill="#12351f" stroke="#3ecf7a" stroke-width="3"/><circle cx="698" cy="130" r="23" fill="#3ecf7a"/><path d="M687 130 l8 8 l14 -16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="736" y="141" font-size="32" fill="#fff">項目的名字</text>
+  <circle cx="1030" cy="130" r="20" fill="#3ecf7a"/><path d="M1021 130 l7 7 l12 -14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="660" y="200" font-size="13" fill="#999">在畫面正中間,約 1.8 倍;同一個元素放大,不是另外一顆</text>
+</svg>

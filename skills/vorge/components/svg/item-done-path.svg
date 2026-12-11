@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="sans-serif">
+  <!-- 樣板:一件事做完的那一刻,同一個東西走的路與時間。 -->
+  <rect width="1920" height="1080" fill="#111"/>
+  <rect x="0" y="0" width="1920" height="44" fill="#1b1b1b"/><text x="24" y="29" font-size="16" fill="#777">上方窄條:不壓暗</text>
+  <rect x="0" y="44" width="1920" height="976" fill="#000" opacity="0.45"/><text x="24" y="90" font-size="16" fill="#777">產品畫面:飛的期間壓暗,這段時間畫面上不能有要看的變化</text>
+  <rect x="0" y="1020" width="1920" height="60" fill="#1b1b1b"/><text x="24" y="1056" font-size="16" fill="#777">下方鍵帽條:不壓暗</text>
+  <g fill="#3ecf7a"><circle cx="1780" cy="22" r="14" opacity="0.4"/><circle cx="1816" cy="22" r="14" fill="none" stroke="#6a8cff" stroke-width="2"/><circle cx="1852" cy="22" r="14" fill="none" stroke="#6a8cff" stroke-width="2"/></g>
+  <rect x="1663" y="53" width="234" height="43" rx="21" fill="#16224a" stroke="#6a8cff" stroke-width="2"/><text x="1780" y="81" text-anchor="middle" font-size="18" fill="#fff">① 項目的名字</text>
+  <rect x="750" y="503" width="420" height="74" rx="37" fill="#12351f" stroke="#3ecf7a" stroke-width="3"/><text x="960" y="551" text-anchor="middle" font-size="32" fill="#fff">✓ 項目的名字</text>
+  <path d="M1700 100 C 1500 250, 1250 430, 1170 520" fill="none" stroke="#6a8cff" stroke-width="2" stroke-dasharray="8 8"/>
+  <path d="M1170 500 C 1350 330, 1600 120, 1780 36" fill="none" stroke="#3ecf7a" stroke-width="2" stroke-dasharray="8 8"/>
+  <g font-size="20" fill="#ddd"><text x="1210" y="330">A 飛去並放大:約 0.5 秒,緩進緩出,不彈跳</text><text x="750" y="620">B 打勾、變色:約 0.4 秒;停約 0.7 秒</text><text x="1210" y="210" fill="#3ecf7a">C 一路縮小直接落在它的圓圈上,落地就是完成的圓圈</text><text x="750" y="655" fill="#999">正中間:左右留空相等、上下留空相等(對整個畫面)</text></g>
+</svg>

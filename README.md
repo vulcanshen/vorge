@@ -21,7 +21,7 @@ Vorge 是一個 hub:它跟你討論、弄懂你要做什麼片,再幫你挑適�
 claude --plugin-dir <這個 repo 的路徑>
 ```
 
-然後打 `/vorge`。接回舊對話時(`--resume`、`-c`)要再帶一次 `--plugin-dir`。
+然後打 `/vorge`。接回舊對話時(`--resume`、`-c`)要再帶一次 `--plugin-dir`。在已經開著的對話裡才掛上的話,先打 `/reload-plugins`,不然叫不到。
 
 | 指令 | 做什麼 |
 |---|---|
