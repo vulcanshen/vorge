@@ -23,7 +23,7 @@ argument-hint: [配方的名字,或既有配方的資料夾]
 | `rules.md` | 製作規範:順序、門檻、收工清單、數值 | 用 Vorge 的預設 |
 | `memo-<產品>.md` | 備忘(memo):錄某個產品每支片都會遇到的事 | 沒有;做片時遇到再補 |
 
-外加一份清單 `formula.json`,列出上面各在哪。
+外加一份清單 `formula.json`,列出上面各在哪;頂層的 `vorge` 寫建立時裝著的 Vorge 版本(plugin.json 的 `version`),Vorge 讀配方時會比。
 
 ## 放哪裡
 
