@@ -52,6 +52,7 @@ Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)
 ```
 { "name": "feature-update",
   "for": "這份配方做的是哪一種片(一句)",
+  "vorge": "0.2.0",                            // 寫這份配方時對的 Vorge 版本(可不寫)
   "theme": "theme.json",
   "plans": { "feature-film": "plans/feature-film.json" },
   "spec": "spec.md",                           // 哪些事已經定了不用每支片問、界線(可不寫)
@@ -60,6 +61,8 @@ Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)
 ```
 
 - 路徑都相對於 `formula.json` 所在的資料夾。
+- `vorge`(可不寫;2026-12-13 加):這份配方用到哪一版 Vorge 才有的東西,寫一個版本號,不寫範圍。**Vorge 讀到配方時,拿它跟自己的版本比**(plugin 的 `.claude-plugin/plugin.json` 的 `version`):裝著的比它舊,先告訴使用者「這份配方要 Vorge x.y.z,現在裝的是 a.b.c,請先更新」,不往下做;一樣或比它新就照做。沒寫就不比。
+- 配方可以在 `formula.json` 多加自己的鍵,Vorge 不認得的不讀、不報錯、也不會弄掉(沒有工具讀這個檔,是照這份說明讀的)。
 - 沒寫的那幾樣用 Vorge 的預設:theme 用 `neutral`,`spec` 沒有就每支片照 guard.md 問,`rules` 沒有就用 build.md 與成員檔的數值。
 - `memo`(備忘;2026-12-13 以前叫 `recording_notes`「備忘」,舊鍵名與舊檔名都還讀)是錄影前要知道的事。配方裡的是**產品通用**的那一份(每支片都會遇到的事)。**這一支片自己的**(哪個環境、哪一版、頁面大小、這支片的登入與入鏡)不在配方裡:放片子的資料夾、跟 `plan.json` 同一層,檔名固定 `memo.md`;有這個檔 Vorge 錄影前就讀,不用誰另外交代。plan 不指它,因為 plan 是配方的、很多支片共用。
 - 放哪裡:使用者自己的在 `~/.vorge/formulas/<名字>/`,只給一個專案用的在 `<專案>/.vorge/formulas/<名字>/`,harness 的放它自己那邊。
