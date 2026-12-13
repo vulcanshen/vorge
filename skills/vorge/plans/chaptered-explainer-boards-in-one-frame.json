@@ -1,0 +1,77 @@
+{
+ "name": "chaptered-explainer-boards-in-one-frame",
+ "for": "用 9 到 16 分鐘講清楚一個「為什麼」:全部重畫的板一張一張換,分 5 到 9 章,每章開頭一張章節卡,最後問觀眾一題",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": {
+  "narration": "stock-synth-voice-audition",
+  "music": "no-music-only-narration-and-cues",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade",
+  "board-to-chapter-card": "board-fades-title-fades-in",
+  "chapter-card-to-board": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "beat": "cover",
+   "combination": "cover-frame-two-line-title"
+  },
+  {
+   "beat": "opening",
+   "each": "opening.boards",
+   "combination": "board-in-frame-with-chapter-progress-source",
+   "by_shape": {
+    "stack": "layered-stack-board",
+    "cutaway": "one-cutaway-diagram-all-film",
+    "numbers": "number-tiles",
+    "quote": "quote-card-on-paper",
+    "code": "code-window-diff-lines"
+   }
+  },
+  {
+   "each": "chapters",
+   "beats": [
+    {
+     "beat": "chapter-card",
+     "combination": "numbered-chapter-card-big-ghost-number"
+    },
+    {
+     "beat": "board",
+     "each": "boards",
+     "combination": "board-in-frame-with-chapter-progress-source",
+     "by_shape": {
+      "stack": "layered-stack-board",
+      "cutaway": "one-cutaway-diagram-all-film",
+      "numbers": "number-tiles",
+      "quote": "quote-card-on-paper",
+      "code": "code-window-diff-lines"
+     }
+    }
+   ]
+  },
+  {
+   "beat": "recap",
+   "combination": "recap-three-numbered-pills",
+   "when": "recap"
+  },
+  {
+   "beat": "question",
+   "combination": "question-line-over-callback-board"
+  },
+  {
+   "beat": "end",
+   "combination": "end-card-subscribe-and-next"
+  }
+ ]
+}

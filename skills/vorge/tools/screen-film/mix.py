@@ -2,7 +2,7 @@
 
 usage: python3 -I mix.py <畫面.mp4> <成品.mp4> --plan <voice-plan.json> [--music <music.wav>] [--chapters <chapters.txt>]
                          [--title 片名] [--comment 說明(例:旁白為 AI 合成語音)] [--work 暫存資料夾]
-                         [--voice-db -21] [--music-db 15] [--lufs -16] [--tp -1]
+                         [--voice-db -21] [--music-db 15] [--lufs -16] [--tp -1.5]
 
 voice-plan.json:[[第幾秒, "那一句的 wav"], …]。chapters.txt:一行一章「秒數 名稱」,第一行從 0 開始。
 做法:每句的平均音量先拉到 voice-db 附近(最多加減 8 dB);配樂比旁白低 music-db,講話時再自動壓低、沒人講話時浮上來。
@@ -23,7 +23,7 @@ ap.add_argument("final")
 ap.add_argument("--plan", required=True)
 for k in ("music", "chapters", "title", "comment", "work"):
     ap.add_argument("--" + k)
-for k, v in (("voice-db", -21.0), ("music-db", 15.0), ("lufs", -16.0), ("tp", -1.0)):
+for k, v in (("voice-db", -21.0), ("music-db", 15.0), ("lufs", -16.0), ("tp", -1.5)):
     ap.add_argument("--" + k, type=float, default=v)
 A = ap.parse_args()
 SKILL = Path(os.environ.get("VORGE_TOOLS") or Path.home() / ".vorge/tools") / "ffmpeg-skill/scripts"
@@ -71,7 +71,8 @@ else:
     print("沒有配樂(沒給 --music)")
 a, b = WORK / "with-audio.mp4", WORK / "loud.mp4"
 skill("audio", video, "--replace", track, "-o", a)
-skill("loudness", a, "-I", str(A.lufs), "--tp", str(A.tp), "-o", b)
+# 壓成 AAC 之後真實峰值會多零點一到零點幾 dB(做過的一支:目標 -1.5,成品量到 -1.4),所以這裡多壓 0.2
+skill("loudness", a, "-I", str(A.lufs), "--tp", str(A.tp - 0.2), "-o", b)
 meta = []
 for k in ("chapters", "title", "comment"):
     if getattr(A, k):

@@ -1,0 +1,35 @@
+{
+ "name": "open-a-gap-build-pay-off",
+ "for": "一到三分鐘、從一個題目講清楚一個觀念的講解片:沒有現成的畫面,全部畫出來或生出來,旁白是合成的",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "picture-follows-measured-narration",
+ "sound": {
+  "narration": "narration-with-delivery-cues-per-section",
+  "music": "pick-from-licensed-library",
+  "loudness": { "lufs": -16, "true_peak": -1.5 }
+ },
+ "subtitles": "word-by-word-highlight-captions",
+ "transitions": { "default": "gentle-crossfade" },
+ "beats": [
+  { "beat": "hook", "combination": "title-card-open",
+    "by_shape": { "number": "big-number-card", "drawn": "one-board-adds-every-few-seconds" } },
+  { "beat": "setup", "combination": "one-board-adds-every-few-seconds",
+    "by_shape": { "analogy": "concept-beside-its-everyday-analogy" } },
+  { "each": "sections", "beats": [
+    { "each": "items", "beats": [
+      { "beat": "build", "each": "shots", "combination": "one-board-adds-every-few-seconds",
+        "by_shape": {
+         "number": "big-number-card",
+         "numbers": "number-tiles",
+         "compare": "before-now-two-line-card",
+         "chart": "one-chart-fills-the-card",
+         "analogy": "concept-beside-its-everyday-analogy",
+         "code": "code-window-diff-lines",
+         "diagram": "one-cutaway-diagram-all-film",
+         "picture": "still-picture-with-drift-and-particles" } } ] } ] },
+  { "beat": "payoff", "combination": "one-board-adds-every-few-seconds",
+    "by_shape": { "number": "big-number-card", "diagram": "one-cutaway-diagram-all-film" } },
+  { "beat": "landing", "combination": "hold-on-one-big-line" }
+ ]
+}

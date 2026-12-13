@@ -1,0 +1,97 @@
+{
+ "name": "quiet-editorial-offwhite",
+ "note": "學來的(一套開源的 AI 做片流程),沒做過。米白的底、炭黑的字、克制的鈷藍;不對稱的編輯版面、大邊距、一個畫面一個焦點。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#F9FAFB",
+  "ink": "#111827",
+  "title": "#111827",
+  "dim": "#6B7280",
+  "accent": "#2563EB",
+  "accent_on_dark": "#93C5FD",
+  "warn": "#2563EB",
+  "bar": "#FFFFFF",
+  "bar_dots": "#D1D5DB",
+  "card": "#FFFFFF",
+  "border": "#D1D5DB",
+  "before_bg": "#374151",
+  "before_text": "#F9FAFB",
+  "now_bg": "#2563EB",
+  "now_text": "#FFFFFF",
+  "idle_bg": "#FFFFFF",
+  "idle_border": "#D1D5DB",
+  "active_bg": "#EFF6FF",
+  "active_border": "#2563EB",
+  "done_bg": "#FFFFFF",
+  "done_border": "#0F766E"
+ },
+ "fonts": ["Inter", "PingFang TC", "Noto Sans CJK TC", "sans-serif"],
+ "mono": ["JetBrains Mono", "monospace"],
+ "sizes": { "subtitle": 40, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 48 },
+ "line": { "box_width": 5, "box_radius": 6 },
+ "extra": {
+  "mood": ["平靜", "編輯感", "精確"],
+  "pace": "從容",
+  "suits": "給投資人的近況、專家的解說、產品的敘事、要人信任的發表片",
+  "read": "沉穩的專家解說:有份量、可信、裝飾少",
+  "taste": { "visual_variance": 4, "motion_intensity": 3, "information_density": 5, "scale_note": "來源沒寫滿分是多少" },
+  "composition": "不對稱的編輯格線、大邊距、嚴格對齊、一個畫面一個焦點",
+  "layout_variation": "三種版面輪著用:左右分欄的編輯版、置中的證據版、滿版的產品或細節",
+  "texture": "平的霧面色塊、細的分隔線;只有素材影像需要統一時才加很淡的顆粒",
+  "palette": { "primary": ["#111827", "#374151"], "accent": ["#2563EB", "#0F766E"], "muted": "#6B7280" },
+  "chart_palette": ["#2563EB", "#0F766E", "#111827", "#64748B"],
+  "typography": {
+   "heading": { "font": "Inter", "weight": 700, "tracking_em": -0.01 },
+   "body": { "font": "Inter", "weight": 400, "line_height": 1.55 },
+   "stat": { "font": "Inter", "weight": 800, "size_multiplier": 3.2 },
+   "scale": { "name": "major_third", "ratio_usual": 1.25 },
+   "weights": { "title": 800, "heading": 700, "body": 400, "caption": 500 }
+  },
+  "motion": {
+   "transitions": ["fade", "dissolve", "slide-left"],
+   "style": "克制的減速、精準地露出、不彈跳",
+   "min_scene_hold_seconds": 2.75,
+   "max_scene_hold_seconds": 12,
+   "text_card_hold_seconds": 3.75,
+   "stat_card_hold_seconds": 3.25,
+   "transition_duration_seconds": 0.45,
+   "entrance": { "what": "往上淡入", "translate_y_px": [12, 0] },
+   "exit": { "what": "柔和淡出,稍微位移" }
+  },
+  "audio": {
+   "voice": "有分寸、專家、溫暖、不誇張",
+   "music": "極簡的脈動、乾淨的合成底、安靜的自信",
+   "music_volume": 0.07,
+   "cues": "小而有觸感的滴答聲、像紙的輕掃聲",
+   "ducking_threshold_db": -4
+  },
+  "overlays": {
+   "stat_card": { "bg": "#FFFFFF", "border": "#D1D5DB", "radius": 6, "shadow": "0 1px 6px rgba(17,24,39,0.08)" },
+   "key_term": { "bg": "#EFF6FF", "text": "#1D4ED8", "radius": 4 },
+   "code_block": { "bg": "#111827", "text": "#F9FAFB", "highlight": "#93C5FD" }
+  },
+  "diagram_look": "細線的編輯風圖解、炭黑的字、鈷藍的強調、大邊距",
+  "image_look": { "want": "克制的顏色、精準的構圖、留很多空", "avoid": "擁擠、亮面、裝飾用的漸層、霓虹、低對比、套版的企業風" },
+  "rules": [
+   "所有的字對比至少 4.5:1",
+   "同一個畫面最多 2 個強調色",
+   "一個畫面只有一個主要的焦點或主張",
+   "動作是為了顯出層次,不是為了加熱鬧",
+   "不用裝飾的漸層與很大的漂浮形狀",
+   "鈷藍只用在層次與證據上",
+   "沒有承載資訊的形狀不放",
+   "每個畫面要看起來是刻意留空,不是沒做完"
+  ],
+  "avoid": ["套版的企業藍卡片", "裝飾用的漸層底", "快到看不懂的動態轉場"],
+  "before_batch": "每一種場景先做一張定調的靜態圖,確認了再做整批",
+  "colour_rules": { "harmony": "analogous", "contrast_validation": true, "colourblind_safe": true },
+  "derived_keys": {
+   "title": "推的(用字色)", "accent_on_dark": "來源程式碼區塊(深底)上的強調色", "warn": "來源沒有警示色,暫用主強調色;要用警示時先補一個顏色",
+   "bar": "來源的數字卡底", "bar_dots": "來源的數字卡框", "card": "來源的數字卡底", "border": "來源的數字卡框",
+   "before_bg": "來源的第二個主色", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源的第二個點綴色(藍綠)",
+   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+  }
+ }
+}

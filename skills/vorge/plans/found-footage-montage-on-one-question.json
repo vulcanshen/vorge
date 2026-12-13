@@ -1,0 +1,13 @@
+{
+ "name": "found-footage-montage-on-one-question",
+ "for": "沒有旁白的短片(30 秒到 3 分鐘):用公開片庫裡真實的片段,一格一段排起來回答一個問題,配樂鋪底,最後疊一句點題的話",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 24 },
+ "timing": "hold-length-from-tone",
+ "sound": { "narration": "no-narration-only-picture-text-music", "music": "music-bed-with-one-silence" },
+ "transitions": { "default": "hard-cut-on-the-beat", "act-break": "fade-through-black-at-major-break", "sibling-shots": "gentle-crossfade", "hard-joins": "sound-leads-or-trails-the-cut" },
+ "beats": [
+  { "beat": "shot", "each": "slots", "combination": "one-clip-full-frame-trimmed-to-the-moment" },
+  { "beat": "end-line", "combination": "closing-line-over-last-shots", "when": "end_line" }
+ ]
+}

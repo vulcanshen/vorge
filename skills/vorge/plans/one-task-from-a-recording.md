@@ -1,0 +1,21 @@
+# plan:一段錄影,一個流程,一個結果
+
+- **標籤**:#plan #itemshow #screen-recording #footage #terminal #existing-recording #single-task #learned
+- **使用者可能會這樣講**:「我錄了一段操作,幫我做成教學」「示範怎麼安裝」「一個功能,快速帶過」
+- **適合**:只講一件事的操作示範。長度照內容:30 到 60 秒一個小技巧;60 到 120 秒走一遍一個流程;120 到 300 秒分章節的教學(來源的值,Vorge 沒驗過)。事情多、要分段與進度的,用 Vorge 現有的 `sectioned-feature-walkthrough`。
+- **先定畫面從哪來**:問一句「開拍前說得出每一個指令與它的輸出嗎?」說得出(命令列、安裝、設定檔)→ 用畫的終端機(`sources/terminal-drawn-not-recorded.md`,那些 shot 的形狀是 `terminal-scripted`);說不出(真的應用程式介面、會變的行為、使用者要的就是他自己的螢幕)→ 用錄影(`sources/existing-recording-mapped-before-writing.md`)。
+- **也先定這支片是哪一種**(決定節奏):一步一步完成一件事、展示一個功能、重現並修掉一個問題、跨幾個工具走一遍流程、比較兩種做法。混在一起時挑一種當主。
+- **順序**:(開頭卡,可有可無)→ 一步一個段落:這一步的小標 → 操作(關鍵處推近或指示擇一)→ 結果原速 →(片尾卡,可有可無)。開頭幾秒就要看到有用的動作或結果。
+- **做的先後**:看錄影、列動作地圖 → 照步驟寫稿並標速度 → 規劃推近、指示、遮罩、各種形狀可不可行 → 先做最重要那一步的樣本給使用者看 → 做字幕與清聲音 → 剪(先剪掉與加速,再疊東西,再字幕,再聲音)→ 算圖 → 檢查。
+- **用到的成員**:
+  - 這一批新寫的:`plain-recording-zoom-or-cue-never-both`、`drawn-terminal-with-done-pills`、`shared-callout-kit-five-pieces`、`blur-mask-over-private-data`、`zoom-only-where-the-click-is`、`frame-shape-by-what-must-stay-visible`;對時 `speed-by-kind-of-moment`、`each-command-typed-at-its-narration-cue`;講法 `say-intent-and-effect-not-the-cursor`;聲音 `recorded-voice-cleaned-sped-up-parts-muted`;換場 。
+  - Vorge 現有的:`title-card-open`、`end-card-with-credits`、`one-cutaway-diagram-all-film`(介面本身解釋不了背後的事時才用)、`subtitles-burned-in`(來源也偏好整句一條,逐字亮的只在真的有幫助時用)、`fast-forward-pill`、`no-music-only-narration-and-cues`、`gentle-crossfade`。
+- **檢查**:`checks/one-sample-approved-before-the-rest.md` → `checks/screen-text-readable-and-private-data-covered.md` → `checks/before-render-files-and-lengths.md` → `checks/rendered-file-has-sound-and-every-word.md`。
+- **要注意**:
+  - 錄影沒人講話、又沒有聲音可用時,`sound.narration` 換成 Vorge 現有的 `no-narration-only-picture-text-music`,靠字幕、開頭卡、步驟標撐。旁白要另外合成時換成 `narration-with-delivery-cues-per-section`。
+  - 這一份的對時 `speed-by-kind-of-moment` 准許安裝、建置、載入加速到 3 到 6 倍。Vorge 的做法相反,以 Vorge 的為準:快轉最多 2 倍,更快的那一段直接剪掉,快轉的時候用 `fast-forward-pill` 標出來。
+  - 上面寫到「先給使用者看、他同意了才往下做」的地方是來源的做法(它每個階段都停下來等人點頭)。Vorge 的做法相反,以 Vorge 的為準:有根據就直接做,工具怎麼選不問使用者;只有一定要他本人明講的事(例如用誰的聲音)才停下來問。
+  - `terminal-scripted` 是新取的形狀名;`loudness` 是 Vorge 的預設。
+  - 交片時的片名寫「做什麼 + 用什麼工具 + 得到什麼」;封面用結果的畫面,不用一開始的設定畫面,配二到四個英文字的短語。
+- **成色**:學過(一套開源的 AI 做片流程;沒做過)。
+- 資料:`one-task-from-a-recording.json`。

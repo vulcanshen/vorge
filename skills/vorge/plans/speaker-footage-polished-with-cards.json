@@ -1,0 +1,14 @@
+{
+ "name": "speaker-footage-polished-with-cards",
+ "for": "使用者已經拍好一段對著鏡頭講話的影片:去掉停頓、修整畫面與聲音、加逐詞亮的字幕,講到重點時旁邊跳出補充卡",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "speech-is-fixed-cards-follow-the-words",
+ "sound": { "narration": "speech-taken-from-the-footage", "music": "low-music-under-recorded-speech", "loudness": { "lufs": -16 } },
+ "subtitles": "word-by-word-highlight-captions",
+ "transitions": { "default": "gentle-crossfade", "clip-to-clip": "fade-through-black-at-major-break" },
+ "beats": [
+  { "beat": "talk", "each": "sections", "combination": "speaker-footage-with-cards-and-captions",
+    "by_shape": { "showcase": "clip-inside-card-with-title-below" } }
+ ]
+}

@@ -10,6 +10,9 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 預設的畫面:1440x672 的頁面。錄出來的格子多大看瀏覽器與螢幕(測到過 1440x672 與 2880x1344),合成前看第一格。呼叫者可以整個換掉。
 export const VIEW = { width: 1440, height: 672, deviceScaleFactor: 4 / 3 };
 
+// 視窗被別的視窗蓋住、或放在別的桌面時照樣畫畫面、計時器照樣走。使用者自己開瀏覽器給 connect() 用時，啟動也要加這三個。
+export const VISIBLE_ANYWHERE = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling"];
+
 // 連上一個已經開著、開了遠端除錯埠的瀏覽器(使用者自己開、自己登入的那一個)。
 export async function connect(port = process.env.VORGE_BROWSER_PORT || 9333) {
   return puppeteer.connect({ browserURL: "http://127.0.0.1:" + port, defaultViewport: null });
@@ -26,7 +29,7 @@ export async function launch({ headless = true, args = [] } = {}) {
     }
   }
   if (!exe) throw new Error("找不到瀏覽器:設 VORGE_BROWSER,或先讓 hyperframes 下載它的瀏覽器");
-  return puppeteer.launch({ executablePath: exe, headless, args, defaultViewport: null });
+  return puppeteer.launch({ executablePath: exe, headless, args: [...VISIBLE_ANYWHERE, ...args], defaultViewport: null });
 }
 
 // 拿到要錄的那個分頁。match 是網址裡的一段字;沒有這個分頁就丟錯,不自己開(開哪個網址是操作腳本的事)。

@@ -5,6 +5,7 @@
     s = overlay.Shot("s1", track, video="assets/s1.mp4", width=1840, start=0)   # track 是 resample.py 寫的那份
     s.look(frame, zoom, x, y)                 # 鏡頭在這一格要到位(x、y 是頁面的像素;不給就是正中間)
     s.outline(a, b, s.box("saved"))           # 從第 a 格到第 b 格框住一塊並把周圍調暗;spot=False 只框不暗
+    s.cover(a, b, box, "已輸入")              # 從第 a 格到第 b 格用一塊不透明的牌子蓋住一塊(打密碼的欄位):不淡入淡出,整段蓋著
     html = s.html()                           # 放進你的版面裡一個 overflow:hidden、寬 width 的容器
     頁面上:<style>overlay.CSS</style>,<script>overlay.JS</script>,
            然後 const draw = VorgeOverlay(overlay.data([s, ...]));每一格呼叫 draw(F)。
@@ -21,6 +22,7 @@ CSS = """
 .vo-ol { position: absolute; opacity: 0; overflow: visible; }
 .vo-ol rect { fill: none; stroke: var(--accent, #2f5fe0); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
 .vo-spot { position: absolute; border-radius: 12px; box-shadow: 0 0 0 4000px rgba(12, 17, 30, 0.55); opacity: 0; }
+.vo-cover { position: absolute; display: none; align-items: center; padding-left: 14px; box-sizing: border-box; border-radius: 6px; background: #2a2f3a; color: #9aa3b2; font: 500 20px sans-serif; }
 .vo-rp { position: absolute; width: 80px; height: 80px; border-radius: 50%; border: 5px solid var(--accent, #2f5fe0); opacity: 0; }
 .vo-cur { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .vo-cur svg { position: absolute; left: -6px; top: -3px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); }
@@ -55,13 +57,14 @@ function VorgeOverlay(DATA) {
       let press = 0;
       for (const r of d.rp) { const q = F - r[1]; if (q >= -3 && q <= 7) press = Math.max(press, 1 - Math.abs(q - 1) / 6); }
       $(d.id + "-cur").style.transform = "translate(" + p[0] + "px," + p[1] + "px) scale(" + ((1.15 / z) * (1 - 0.22 * press)).toFixed(4) + ")";
-      for (const [id, a, b, s] of d.ol) {
+      for (const [id, a, b, s, sb] of d.ol) {
         const el = $(id);
-        if (s) $(id + "s").style.opacity = clamp((F - a) / 8) * clamp((b - F) / 8);
+        if (s) $(id + "s").style.opacity = clamp((F - a) / 8) * clamp((sb - F) / 8);
         if (F < a || F > b) { el.style.opacity = 0; continue; }
         el.style.opacity = clamp((b - F) / 6);
         el.firstChild.style.strokeDashoffset = 1 - ease(clamp((F - a) / 16));
       }
+      for (const [id, a, b] of d.cv) $(id).style.display = F >= a && F <= b ? "flex" : "none";
       for (const [id, a] of d.rp) {
         const el = $(id), u = (F - a) / 18;
         if (u < 0 || u > 1) { el.style.opacity = 0; continue; }
@@ -78,13 +81,17 @@ CURSOR = ('<svg width="34" height="44" viewBox="0 0 20 26"><path d="M2 1 L2 21 L
           'fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>')
 
 
+CAM_LEAD = 22   # 鏡頭在關鍵格之前幾格開始移(跟 JS 裡的一樣)
+EDGE = 4        # 框離畫面邊緣至少幾點
+
+
 class Shot:
     def __init__(self, sid, track, video, width, start=0, attrs=""):
         """track:resample.py 寫的那份(dict);width:這段錄影在版面上的寬;attrs:加在 <video> 上的屬性(合成工具要的)。"""
         self.id, self.t, self.video, self.start, self.attrs = sid, track, video, start, attrs
         self.k = width / track["view"]["width"]
         self.w, self.h = width, track["view"]["height"] * self.k
-        self.cam, self.ol, self.ov_back, self.ov = [], [], [], []
+        self.cam, self.ol, self.cv, self.ov_back, self.ov = [], [], [], [], []
         self.rp = [[f"{sid}-rp{n}", start + f] for n, (f, _, _) in enumerate(track["clicks"])]
         for (rid, _), (_, x, y) in zip(self.rp, track["clicks"]):
             self.ov.append(f'<div id="{rid}" class="vo-rp" style="left:{x * self.k - 40:.1f}px;top:{y * self.k - 40:.1f}px"></div>')
@@ -102,24 +109,63 @@ class Shot:
         v = self.t["view"]
         self.cam.append([frame, zoom, (v["width"] / 2 if x is None else x) * self.k, (v["height"] / 2 if y is None else y) * self.k])
 
-    def outline(self, a, b, box, pad=8, spot=True):
+    def outline(self, a, b, box, pad=8, spot=True, spot_to=None):
+        """spot_to:調暗在第幾格結束(預設跟框一樣是 b)。兩個框會同時在畫面上時,前一個的 spot_to 設成後一個開始畫後 8 格:
+        每個框的調暗是各自一層,同時亮著會互相壓暗對方框裡的東西。"""
         oid = f"{self.id}-ol{len(self.ol)}"
         x, y, w, h = (v * self.k for v in box)
         x, y, w, h = x - pad, y - pad, w + pad * 2, h + pad * 2
+        # 框不能超出這段錄影的畫面:超出的那一邊收進來(線壓在元素的邊上),不然合成出來缺一邊
+        x0, y0, x1, y1 = max(EDGE, x), max(EDGE, y), min(self.w - EDGE, x + w), min(self.h - EDGE, y + h)
+        x, y, w, h = x0, y0, x1 - x0, y1 - y0
+        self.ol_box = getattr(self, "ol_box", []) + [(a, b, x, y, w, h)]
         if spot:
             self.ov_back.append(f'<div id="{oid}s" class="vo-spot" style="left:{x:.1f}px;top:{y:.1f}px;width:{w:.1f}px;height:{h:.1f}px"></div>')
         self.ov.append(f'<svg id="{oid}" class="vo-ol" style="left:{x:.1f}px;top:{y:.1f}px" width="{w:.1f}" height="{h:.1f}">'
                        f'<rect x="3" y="3" width="{w - 6:.1f}" height="{h - 6:.1f}" rx="10" pathLength="1"/></svg>')
-        self.ol.append([oid, a, b, 1 if spot else 0])
+        self.ol.append([oid, a, b, 1 if spot else 0, b if spot_to is None else spot_to])
+
+    def secrets(self):
+        """錄的時候用 type(字, {secret: true}) 打的每一段:(開始的格, 下一個標記的格)。蓋哪一塊要自己給(那個欄位的框)。"""
+        ms = sorted(self.t["marks"], key=lambda m: m["frame"])
+        return [(self.start + m["frame"], self.start + next((n["frame"] for n in ms if n["frame"] > m["frame"]), self.t["frames"]))
+                for m in ms if m["name"] == "typing-secret"]
+
+    def cover(self, a, b, box, label=""):
+        cid = f"{self.id}-cv{len(self.cv)}"
+        x, y, w, h = (v * self.k for v in box)
+        self.ov.append(f'<div id="{cid}" class="vo-cover" style="left:{x:.1f}px;top:{y:.1f}px;width:{w:.1f}px;height:{h:.1f}px">{label}</div>')
+        self.cv.append([cid, a, b])
 
     def html(self):
         return (f'<div id="{self.id}-cam" class="vo-cam" style="width:{self.w:.1f}px;height:{self.h:.1f}px">'
                 f'<video id="{self.id}-v" muted playsinline src="{self.video}" style="width:{self.w:.1f}px;height:{self.h:.1f}px" {self.attrs}></video>'
                 f'<div class="vo-over">{"".join(self.ov_back)}{"".join(self.ov)}<div id="{self.id}-cur" class="vo-cur">{CURSOR}</div></div></div>')
 
+    def problems(self):
+        """框與鏡頭的硬規則(見 elements/box-around-the-words.md 的定義)。回傳違反的清單;空的才算過。"""
+        cam, out = sorted(self.cam) or [[self.start, 1.0, self.w / 2, self.h / 2]], []
+        moves = [(k[0] - CAM_LEAD, k[0]) for j, k in zip(cam, cam[1:]) if j[1:] != k[1:]]
+        for a, b, x, y, w, h in getattr(self, "ol_box", []):
+            for m0, m1 in moves:
+                if a < m1 and b > m0:
+                    out.append(f"{self.id}:第 {a}–{b} 格的框跟鏡頭移動(第 {m0}–{m1} 格)重疊。框要在鏡頭到位後才出現、鏡頭開始移之前收完")
+            c = [k for k in cam if k[0] <= a] or cam[:1]
+            z, cx, cy = c[-1][1:]
+            tx = min(0, max(self.w - self.w * z, self.w / 2 - cx * z)); ty = min(0, max(self.h - self.h * z, self.h / 2 - cy * z))
+            vx0, vy0, vx1, vy1 = -tx / z, -ty / z, (self.w - tx) / z, (self.h - ty) / z   # 鏡頭這時看得到的範圍
+            if x < vx0 or y < vy0 or x + w > vx1 or y + h > vy1:
+                out.append(f"{self.id}:第 {a}–{b} 格的框有一部分在鏡頭外(推近 {z} 倍)。鏡頭拉遠一點或移到框的中間")
+            if b - a < 30:
+                out.append(f"{self.id}:第 {a}–{b} 格的框只停 {b - a} 格,不到 1 秒,讀不到")
+        return out
+
     def data(self):
+        bad = self.problems()
+        if bad:
+            raise SystemExit("框與鏡頭不合規則:\n  " + "\n  ".join(bad))
         cam = sorted(self.cam) or [[self.start, 1.0, self.w / 2, self.h / 2]]
-        return {"id": self.id, "from": self.start, "dur": self.t["frames"], "w": self.w, "h": self.h, "cam": cam, "ol": self.ol, "rp": self.rp,
+        return {"id": self.id, "from": self.start, "dur": self.t["frames"], "w": self.w, "h": self.h, "cam": cam, "ol": self.ol, "rp": self.rp, "cv": self.cv,
                 "cursor": [[round(x * self.k, 1), round(y * self.k, 1)] for x, y in self.t["cursor"]], "speed": self.t["speed"]}
 
 

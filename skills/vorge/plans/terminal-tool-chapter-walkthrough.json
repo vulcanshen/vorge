@@ -1,0 +1,62 @@
+{
+ "name": "terminal-tool-chapter-walkthrough",
+ "for": "整個畫面都是介面的終端機工具,三到五分鐘的介紹片:開場預告幾件事,一件事一章,實際操作給人看,最後回顧與安裝方式",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "narration-first-picture-waits",
+ "sound": {
+  "narration": "stock-synth-voice-audition",
+  "music": "computed-score-under-narration",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "hard-cut-on-the-beat"
+ },
+ "beats": [
+  {
+   "beat": "title",
+   "combination": "title-card-open"
+  },
+  {
+   "beat": "preview",
+   "combination": "corner-circles-with-preview-and-recap",
+   "each": "sections"
+  },
+  {
+   "each": "sections",
+   "beats": [
+    {
+     "beat": "chapter-card",
+     "combination": "full-page-chapter-card"
+    },
+    {
+     "beat": "show",
+     "combination": "terminal-footage-with-keycaps-and-corner-items",
+     "each": "shots"
+    }
+   ]
+  },
+  {
+   "beat": "recap",
+   "combination": "corner-circles-with-preview-and-recap",
+   "each": "sections"
+  },
+  {
+   "beat": "install",
+   "combination": "install-card-solid-behind-commands"
+  },
+  {
+   "beat": "outro",
+   "combination": "shared-series-outro",
+   "when": "brand.outro"
+  }
+ ]
+}

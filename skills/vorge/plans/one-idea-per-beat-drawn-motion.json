@@ -1,0 +1,28 @@
+{
+ "name": "one-idea-per-beat-drawn-motion",
+ "for": "畫面全部是設計出來的動作(流程圖、動態文字、數學圖形、圖表、會動的插畫)的片:一拍只講一個看得到的想法,旁白留三成時間給畫面",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "leave-a-third-for-the-picture",
+ "sound": {
+  "narration": "narration-with-delivery-cues-per-section",
+  "music": "pick-from-licensed-library",
+  "loudness": { "lufs": -16, "true_peak": -1.5 }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": { "default": "hard-cut-on-the-beat", "topic-change": "gentle-crossfade" },
+ "beats": [
+  { "beat": "title", "combination": "title-card-open" },
+  { "each": "sections", "beats": [
+    { "each": "items", "beats": [
+      { "beat": "show", "each": "shots", "combination": "one-board-adds-every-few-seconds",
+        "by_shape": {
+         "statement": "title-card-open",
+         "transformation": "one-cutaway-diagram-all-film",
+         "comparison": "before-now-two-line-card",
+         "chart": "one-chart-fills-the-card",
+         "number": "big-number-card",
+         "picture": "still-picture-with-drift-and-particles" } } ] } ] },
+  { "beat": "conclusion", "combination": "hold-on-one-big-line" }
+ ]
+}

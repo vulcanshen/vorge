@@ -64,7 +64,8 @@ def main(outro_at=None):
         T, K = cfg.UPLOAD[lang], WORDS[lang]
         bullet = "• "
         family = [FAMILY[lang].replace("{name}", PRODUCT["name"]), ""] if FAMILY.get(lang) else []
-        honest = T.get("honest") or HONEST.get(lang) or []
+        # the series' lines may name the app ({name}); the film's own are taken as written
+        honest = T.get("honest") or [s.replace("{name}", PRODUCT["name"]) for s in HONEST.get(lang, [])]
         lines = [HEAD[lang][0], T["title"], "", HEAD[lang][1], *sum(([p, ""] for p in T["intro"]), []), T["know"],
                  *(bullet + p for p in T["points"]), "", K["chapters"], *chapters(lang, outro_at), "", K["install"],
                  T["install_note"], "", *install(lang), "", T["repo_line"].replace("{url}", REPO), "", *family,

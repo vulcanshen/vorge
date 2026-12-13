@@ -1,0 +1,51 @@
+{
+ "name": "spoken-episode-to-clips-and-companion",
+ "for": "手上有一集談話節目(只有聲音也可以),要做成幾支精華短片、幾張會講話的引言卡,素材夠的話再加一支有章節的整集版",
+ "theme": "neutral",
+ "frame": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "timing": "clip-clock-starts-at-clip-in-point",
+ "sound": {
+  "narration": "speech-taken-from-the-footage",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "each": "highlights",
+   "beats": [
+    {
+     "beat": "highlight",
+     "combination": "audiogram-waveform-speaker-captions",
+     "by_shape": {
+      "has-video": "speaker-clip-with-hook-line-and-captions"
+     }
+    }
+   ]
+  },
+  {
+   "each": "quotes",
+   "beats": [
+    {
+     "beat": "quote",
+     "combination": "quote-card-on-paper"
+    }
+   ]
+  },
+  {
+   "beat": "companion",
+   "combination": "full-episode-companion-light-touch",
+   "each": "chapters",
+   "when": "companion"
+  }
+ ]
+}

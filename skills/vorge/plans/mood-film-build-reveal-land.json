@@ -1,0 +1,18 @@
+{
+ "name": "mood-film-build-reveal-land",
+ "for": "靠氣氛與節奏的短片:自己的素材(或少量生成的鏡頭)照「勾住、往上疊、揭曉、落地」排,配樂帶著走,字很少",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "cuts-land-on-music-downbeats",
+ "sound": { "narration": "no-narration-only-picture-text-music", "music": "music-bed-with-one-silence" },
+ "transitions": { "default": "hard-cut-on-the-beat", "act-break": "fade-through-black-at-major-break", "sibling-shots": "gentle-crossfade" },
+ "beats": [
+  { "beat": "hook", "combination": "one-clip-full-frame-trimmed-to-the-moment" },
+  { "beat": "title", "combination": "title-card-open", "when": "title" },
+  { "beat": "escalate", "each": "build_shots", "combination": "one-clip-full-frame-trimmed-to-the-moment" },
+  { "beat": "midpoint-turn", "combination": "one-clip-full-frame-trimmed-to-the-moment", "when": "midpoint" },
+  { "beat": "reveal", "combination": "one-clip-full-frame-trimmed-to-the-moment" },
+  { "beat": "land", "combination": "one-clip-full-frame-trimmed-to-the-moment" },
+  { "beat": "end-line", "combination": "hold-on-one-big-line", "when": "end_line" }
+ ]
+}

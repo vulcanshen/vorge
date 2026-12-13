@@ -1,0 +1,79 @@
+{
+ "name": "one-person-builds-one-thing-long-tutorial",
+ "for": "十八到二十七分鐘、從頭做出一個東西的軟體教學:旁白不停,八成畫面是實際操作,概念、比喻、成果各用幾秒離開產品畫面,沒有編號、沒有回顧、沒有片尾卡",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": {
+  "narration": "own-voice-local-synth",
+  "music": "computed-score-under-narration",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "separate-subtitle-file-word-timed",
+ "transitions": {
+  "default": "straight-cut-narration-keeps-going",
+  "section-to-section": "no-card-just-well-then"
+ },
+ "beats": [
+  {
+   "beat": "name",
+   "combination": "title-card-open"
+  },
+  {
+   "beat": "story",
+   "combination": "illustrated-scene-cuts-in-over-narration",
+   "each": "story_shots",
+   "when": "story_shots > 0"
+  },
+  {
+   "each": "sections",
+   "beats": [
+    {
+     "beat": "why-next",
+     "combination": "illustrated-scene-cuts-in-over-narration",
+     "when": "section.scene"
+    },
+    {
+     "beat": "section-name",
+     "combination": "section-card-over-narration",
+     "when": "section.card",
+     "by_shape": {
+      "on-illustration": "section-card-on-illustration"
+     }
+    },
+    {
+     "each": "items",
+     "beats": [
+      {
+       "beat": "show",
+       "combination": "plain-recording-zoom-or-cue-never-both",
+       "each": "shots",
+       "by_shape": {
+        "concept": "concept-cards-row-grows-on-dark-canvas",
+        "analogy": "illustrated-scene-cuts-in-over-narration",
+        "data-shape": "small-table-before-doing-it",
+        "diagram": "small-diagram-over-the-recording"
+       }
+      }
+     ]
+    },
+    {
+     "beat": "look-at-result",
+     "combination": "growing-artifact",
+     "when": "section.result"
+    }
+   ]
+  },
+  {
+   "beat": "end",
+   "combination": "growing-artifact"
+  }
+ ]
+}

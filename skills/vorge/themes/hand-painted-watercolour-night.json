@@ -1,0 +1,102 @@
+{
+ "name": "hand-painted-watercolour-night",
+ "note": "學來的(一套開源的 AI 做片流程),沒做過。深夜藍的底、森林綠、暖金與粉的點綴,手繪水彩的質感。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#0A0A1A",
+  "ink": "#F5F0E8",
+  "title": "#FFF3B0",
+  "dim": "#8B9A7E",
+  "accent": "#FFB347",
+  "accent_on_dark": "#A8E6CF",
+  "warn": "#FF6B9D",
+  "bar": "#1B4332",
+  "bar_dots": "#8B9A7E",
+  "card": "#0A0A1A",
+  "border": "#A8E6CF",
+  "before_bg": "#1B4332",
+  "before_text": "#F5F0E8",
+  "now_bg": "#FFB347",
+  "now_text": "#0A0A1A",
+  "idle_bg": "#0A0A1A",
+  "idle_border": "#8B9A7E",
+  "active_bg": "#2D5016",
+  "active_border": "#FFB347",
+  "done_bg": "#1B4332",
+  "done_border": "#A8E6CF"
+ },
+ "fonts": ["Noto Sans", "PingFang TC", "Noto Sans CJK TC", "sans-serif"],
+ "mono": ["Fira Code", "monospace"],
+ "sizes": { "subtitle": 40, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 48 },
+ "line": { "box_width": 5, "box_radius": 16 },
+ "extra": {
+  "mood": ["溫暖", "帶點奇想", "沉思", "有魔法感"],
+  "pace": "慢",
+  "suits": "敘事的動畫、以自然為題的故事、情緒的片、奇幻的畫面、帶驚奇感的教學",
+  "composition": "主體置中;風景用三分法;留很多空;前景、中景、背景分得清楚",
+  "texture": "水彩的柔邊、看得到筆觸、有機的形狀、沒有硬的幾何線",
+  "palette": {
+   "primary": ["#2D5016", "#1B4332"],
+   "accent": ["#FFB347", "#FF6B9D", "#A8E6CF", "#FFF3B0"],
+   "accent_roles": { "#FFB347": "暖金", "#FF6B9D": "櫻花粉", "#A8E6CF": "有魔法的東西發的光", "#FFF3B0": "黃昏的光" },
+   "muted": "#8B9A7E"
+  },
+  "chart_palette": ["#A8E6CF", "#FFB347", "#FF6B9D", "#87CEEB", "#DDA0DD", "#F5F0E8"],
+  "typography": {
+   "heading": { "font": "Noto Serif JP", "weight": 500, "tracking_em": 0.02 },
+   "body": { "font": "Noto Sans", "weight": 300, "line_height": 1.7 },
+   "stat": { "font": "Noto Serif JP", "weight": 600, "size_multiplier": 3.0 },
+   "scale": { "name": "major_third", "ratio_usual": 1.25 },
+   "weights": { "title": 600, "heading": 500, "body": 300, "caption": 300 }
+  },
+  "motion": {
+   "transitions": ["crossfade", "drift", "dissolve"],
+   "style": "柔、不過頭、有機的緩動",
+   "spring_as_written": [1, 60, 20],
+   "min_scene_hold_seconds": 3.5,
+   "max_scene_hold_seconds": 7,
+   "text_card_hold_seconds": 4,
+   "stat_card_hold_seconds": 3.5,
+   "transition_duration_seconds": 1.0,
+   "entrance": { "what": "淡入加慢慢往上飄", "opacity": [0, 1], "translate_y_px": [8, 0], "seconds": 1.0 },
+   "exit": { "what": "淡出溶掉", "opacity": [1, 0], "seconds": 0.8 }
+  },
+  "audio": {
+   "voice": "溫暖、輕、說故事的語調、不趕",
+   "music": "氛圍的鋼琴、輕的弦樂、自然的聲音、柔和的管弦",
+   "music_volume": 0.15,
+   "cues": "自然的聲音(風、水、鳥)、很輕的鈴聲;沒有刺耳的音效",
+   "ducking_threshold_db": -3
+  },
+  "overlays": {
+   "stat_card": { "bg": "rgba(10, 10, 26, 0.7)", "border": "#A8E6CF", "radius": 16, "shadow": "0 4px 30px rgba(168, 230, 207, 0.15)" },
+   "key_term": { "bg": "rgba(45, 80, 22, 0.5)", "text": "#A8E6CF", "radius": 8 },
+   "section_title": { "bg": "rgba(10, 10, 26, 0.6)", "text": "#FFF3B0", "accent": "#FFB347" }
+  },
+  "scene": { "images_per_scene": 2, "max_images_per_scene": 3, "image_crossfade_seconds": [1.0, 1.5], "particles": "螢火蟲般的光點", "particle_color": "#FFE082", "vignette": true },
+  "image_look": { "want": "手繪水彩、柔和的散射光、茂盛的自然環境、暖色、看得到筆觸、葉子與空氣感畫得細", "avoid": "照片般寫實、立體算圖、硬的陰影、陰暗粗礪、霓虹" },
+  "rules": [
+   "所有的字對底的對比至少 4.5:1",
+   "每個場景都看得到森林綠與暖金",
+   "邊緣是水彩的柔邊,沒有銳利的數位線條",
+   "前景、中景、背景分三層",
+   "光是暖的散射光,不硬、不冷",
+   "有魔法的東西發青綠或暖金的光",
+   "每個場景都有自然的東西(樹、花、水、天)",
+   "每個場景至少一樣東西在動(粒子或鏡頭)",
+   "一個場景停 4 到 6 秒,不趕",
+   "圖裡不含字,字用疊的"
+  ],
+  "colour_rules": { "harmony": "analogous", "contrast_validation": true, "colourblind_safe": true },
+  "derived_keys": {
+   "title": "來源的段名用字色",
+   "warn": "來源沒有警示色,借粉色",
+   "bar": "來源的第二個主色", "bar_dots": "來源的次要色",
+   "card": "來源的數字卡底(原本是 70% 不透明)", "border": "來源的數字卡框",
+   "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的第一個主色", "active_border": "推的", "done_bg": "推的", "done_border": "推的",
+   "fonts": "第一個是來源的內文字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+  }
+ }
+}

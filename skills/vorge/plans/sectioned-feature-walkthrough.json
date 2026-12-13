@@ -1,0 +1,76 @@
+{
+ "name": "sectioned-feature-walkthrough",
+ "for": "要講的事很多(超過五件)、要實際操作給人看的功能說明:切成幾段,每段自己列項目、自己回顧,最後全片回顧",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "footage-waits-for-anchor-words",
+ "sound": {
+  "narration": "own-voice-local-synth",
+  "music": "computed-score-under-narration",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "beat": "title",
+   "combination": "title-card-open"
+  },
+  {
+   "beat": "compare",
+   "combination": "before-now-two-line-card",
+   "each": "compare"
+  },
+  {
+   "beat": "outline",
+   "combination": "outline-list-of-sections",
+   "when": "sections > 1"
+  },
+  {
+   "each": "sections",
+   "beats": [
+    {
+     "beat": "section-open",
+     "combination": "items-per-section-with-section-recap"
+    },
+    {
+     "each": "items",
+     "beats": [
+      {
+       "beat": "show",
+       "combination": "product-footage-with-corner-progress",
+       "each": "shots",
+       "by_shape": {
+        "two-panes": "two-terminals-side-by-side",
+        "diagram": "one-cutaway-diagram-all-film"
+       }
+      }
+     ]
+    },
+    {
+     "beat": "section-recap",
+     "combination": "items-per-section-with-section-recap"
+    }
+   ]
+  },
+  {
+   "beat": "recap",
+   "combination": "recap-list-one-row-per-section",
+   "each": "sections",
+   "when": "sections > 1"
+  },
+  {
+   "beat": "end",
+   "combination": "end-card-with-credits"
+  }
+ ]
+}

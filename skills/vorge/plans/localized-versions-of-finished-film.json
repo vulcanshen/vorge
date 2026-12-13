@@ -1,0 +1,42 @@
+{
+ "name": "localized-versions-of-finished-film",
+ "for": "一支已經做好的片要出別的語言:每種語言一份,可以只換字幕、換掉人聲、或嘴巴對不上的地方另外蓋掉",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "dub-follows-original-cut-adjust-where-long",
+ "sound": {
+  "narration": "dubbed-voice-per-language",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "each": "locales",
+   "beats": [
+    {
+     "each": "segments",
+     "beats": [
+      {
+       "beat": "segment",
+       "combination": "original-picture-new-subtitles",
+       "by_shape": {
+        "dubbed": "original-picture-dubbed-voice",
+        "mouth-close-up": "cover-shot-over-visible-mouth"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
