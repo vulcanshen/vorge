@@ -1,0 +1,104 @@
+{
+ "status": "ready",
+ "title": "jotter:在終端機裡記筆記",
+ "kicker": "功能說明",
+ "compare": [
+  {
+   "label": "找筆記",
+   "before": "要自己翻資料夾",
+   "now": "打 jotter find 加關鍵字就列出來",
+   "say_before": "以前要找一則筆記,得自己一個一個資料夾翻。",
+   "say_now": "現在打 jotter find 加上關鍵字,就全部列出來。"
+  }
+ ],
+ "outline_say": "這支片分兩段:先寫一則,再把它找回來。",
+ "sections": [
+  {
+   "name": "寫一則筆記",
+   "say": "第一段,寫一則筆記。",
+   "recap_say": "這一段做了兩件事:打開就能寫,存檔後清單馬上看得到。",
+   "film_recap_say": "回顧:第一段,寫一則筆記。",
+   "items": [
+    {
+     "name": "打開就能寫",
+     "shots": [
+      {
+       "source": "terminal",
+       "what": "打 jotter new,游標直接停在空白的筆記上",
+       "say": "打 jotter new,馬上就能開始寫,不用先取檔名。",
+       "anchors": [
+        {
+         "word": "開始寫",
+         "mark": "editor-open"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "存檔後清單馬上看得到",
+     "shots": [
+      {
+       "source": "terminal",
+       "what": "存檔後回到清單,最上面多了一行",
+       "say": "存檔之後回到清單,剛寫的那一則已經在最上面,README.md 這種英文字換行時不會被拆開。",
+       "anchors": [
+        {
+         "word": "最上面",
+         "mark": "new-row"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "找回舊的筆記",
+   "say": "第二段,找回舊的筆記。",
+   "recap_say": "這一段做了兩件事。",
+   "film_recap_say": "第二段,把它找回來。",
+   "items": [
+    {
+     "name": "用關鍵字找",
+     "shots": [
+      {
+       "source": "terminal",
+       "what": "同一個指令兩邊各跑一次",
+       "panes": [
+        "左:沒加關鍵字",
+        "右:加了關鍵字"
+       ],
+       "say": "左邊沒加關鍵字,列出全部;右邊加了,只剩三則。",
+       "anchors": [
+        {
+         "word": "只剩三則",
+         "mark": "three-rows"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "找到的那一行會亮起來",
+     "shots": [
+      {
+       "source": "drawn",
+       "what": "關鍵字 → 索引 → 筆記,一個小方塊沿著箭頭走",
+       "say": "關鍵字先到索引,再從索引找到筆記,所以很快。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end_lines": [
+  "旁白:電腦合成的聲音",
+  "畫面:實際錄影,示範資料"
+ ],
+ "footer": "jotter v1.0.0 · example.com/jotter",
+ "sources": {
+  "terminal": "終端機(實際錄影)",
+  "drawn": "動畫(畫出來的)"
+ }
+}

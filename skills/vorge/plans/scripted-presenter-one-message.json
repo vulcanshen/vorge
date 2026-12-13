@@ -1,0 +1,16 @@
+{
+ "name": "scripted-presenter-one-message",
+ "for": "一個合成的主持人對著鏡頭講一件事(介紹、公告、上手說明、銷售開場):稿子先寫,主持人照稿念,旁邊最多一樣輔助,最後一個行動呼籲",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "main-cut-first-then-layers",
+ "sound": { "narration": "stock-synth-voice-audition", "music": "no-music-only-narration-and-cues" },
+ "subtitles": "subtitles-burned-in",
+ "transitions": { "default": "gentle-crossfade" },
+ "beats": [
+  { "beat": "hook", "combination": "presenter-with-one-support-layer", "by_shape": { "no-presenter": "one-visual-per-spoken-point" } },
+  { "beat": "value", "combination": "presenter-with-one-support-layer", "by_shape": { "no-presenter": "one-visual-per-spoken-point" } },
+  { "beat": "proof", "each": "proofs", "combination": "presenter-with-one-support-layer", "by_shape": { "no-presenter": "one-visual-per-spoken-point" } },
+  { "beat": "ask", "combination": "presenter-with-one-support-layer", "by_shape": { "no-presenter": "one-visual-per-spoken-point" } }
+ ]
+}

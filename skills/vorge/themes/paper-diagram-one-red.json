@@ -1,0 +1,93 @@
+{
+ "name": "paper-diagram-one-red",
+ "note": "學來的(一套開源的 AI 做片流程),沒做過。近白的紙色底、深藍黑的線與字、全片只有一個紅當強調;白板與藍圖的感覺。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#FAFAFA",
+  "ink": "#1A1A2E",
+  "title": "#1A1A2E",
+  "dim": "#6B7280",
+  "accent": "#E94560",
+  "accent_on_dark": "#E94560",
+  "warn": "#E94560",
+  "bar": "#FFFFFF",
+  "bar_dots": "#6B7280",
+  "card": "#FFFFFF",
+  "border": "#1A1A2E",
+  "before_bg": "#6B7280",
+  "before_text": "#FFFFFF",
+  "now_bg": "#1A1A2E",
+  "now_text": "#FAFAFA",
+  "idle_bg": "#FFFFFF",
+  "idle_border": "#6B7280",
+  "active_bg": "#FEE2E2",
+  "active_border": "#E94560",
+  "done_bg": "#FFFFFF",
+  "done_border": "#0F3460"
+ },
+ "fonts": ["IBM Plex Sans", "PingFang TC", "Noto Sans CJK TC", "sans-serif"],
+ "mono": ["IBM Plex Mono", "monospace"],
+ "sizes": { "subtitle": 40, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 48 },
+ "line": { "box_width": 5, "box_radius": 2 },
+ "extra": {
+  "mood": ["專注", "技術", "精確"],
+  "pace": "從容",
+  "suits": "技術的深入講解、架構說明、數學與資訊科學的觀念、文件型的片",
+  "composition": "置中、四周留很多空、白板的感覺、對齊格線",
+  "texture": "很淡的紙紋;線條可以帶手畫的質感",
+  "palette": { "primary": ["#1A1A2E", "#16213E"], "accent": ["#E94560", "#0F3460"], "muted": "#6B7280" },
+  "chart_palette": ["#E94560", "#1A1A2E", "#0F3460", "#6B7280"],
+  "typography": {
+   "heading": { "font": "IBM Plex Sans", "weight": 600, "tracking_em": 0 },
+   "body": { "font": "IBM Plex Sans", "weight": 400, "line_height": 1.7 },
+   "stat": { "font": "IBM Plex Sans", "weight": 700, "size_multiplier": 2.5 },
+   "scale": { "name": "minor_third", "ratio_usual": 1.2 },
+   "weights": { "title": 700, "heading": 600, "body": 400, "caption": 300 }
+  },
+  "motion": {
+   "transitions": ["fade", "dissolve"],
+   "style": "減速到位、從容、不彈跳、不過頭",
+   "min_scene_hold_seconds": 3.0,
+   "max_scene_hold_seconds": 15,
+   "text_card_hold_seconds": 4.0,
+   "stat_card_hold_seconds": 3.5,
+   "transition_duration_seconds": 0.5,
+   "entrance": { "what": "線自己畫出來,或往上淡入" },
+   "exit": { "what": "淡出" }
+  },
+  "audio": {
+   "voice": "平靜、有分寸、技術但聽得懂、像老師",
+   "music": "極簡的氛圍、鋼琴或合成的長音,幾乎注意不到",
+   "music_volume": 0.05,
+   "cues": "圖畫出來時輕的筆觸聲、連線接上時很輕的一聲",
+   "ducking_threshold_db": -2
+  },
+  "overlays": {
+   "stat_card": { "bg": "#FFFFFF", "border": "#1A1A2E", "radius": 2, "shadow": "none" },
+   "key_term": { "bg": "#FEE2E2", "text": "#B91C3C", "radius": 2 },
+   "code_block": { "bg": "#1A1A2E", "text": "#D1D5DB", "highlight": "#E94560" }
+  },
+  "diagram_look": "淺底上細的深色線、方角的方塊、幾乎單色、只有一個強調色",
+  "image_look": { "want": "極簡的技術圖解、乾淨的線、淺色的底、藍圖的感覺", "avoid": "多彩、俏皮、立體、照片般寫實、擁擠" },
+  "rules": [
+   "內文對比至少 7:1",
+   "同一個畫面最多 2 種顏色(主色加強調色)",
+   "紅是唯一的強調色",
+   "圖縮到 480 高還讀得出來(不畫細的東西)",
+   "圖一定分段出現,不一次整張",
+   "圖的每一步至少停 3 秒",
+   "一個觀念一張圖,不擠",
+   "留白是內容:畫面至少 30% 是空的",
+   "全片的線一樣粗"
+  ],
+  "colour_rules": { "harmony": "complementary", "contrast_validation": true, "colourblind_safe": true },
+  "derived_keys": {
+   "title": "推的(用字色)", "accent_on_dark": "來源程式碼區塊(深底)上的強調色,同一個紅", "warn": "來源沒有另外的警示色,同一個紅",
+   "bar": "來源的數字卡底", "bar_dots": "來源的次要色", "card": "來源的數字卡底", "border": "來源的數字卡框",
+   "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源的第二個點綴色(深藍)",
+   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+  }
+ }
+}

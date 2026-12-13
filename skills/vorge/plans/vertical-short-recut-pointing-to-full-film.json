@@ -1,0 +1,45 @@
+{
+ "name": "vertical-short-recut-pointing-to-full-film",
+ "for": "從一支橫式的解說長片挑一小段,用同一套零件重排成一分鐘以內的直式短片,最後請觀眾去看完整版",
+ "theme": "neutral",
+ "frame": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": {
+  "narration": "stock-synth-voice-audition",
+  "music": "no-music-only-narration-and-cues",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "beat": "cover",
+   "combination": "cover-frame-two-line-title"
+  },
+  {
+   "beat": "board",
+   "each": "boards",
+   "combination": "vertical-board-captions-at-two-thirds"
+  },
+  {
+   "beat": "open-question",
+   "combination": "vertical-board-captions-at-two-thirds"
+  },
+  {
+   "beat": "pointer",
+   "combination": "vertical-board-captions-at-two-thirds",
+   "with": {
+    "closing_pill": true
+   }
+  }
+ ]
+}

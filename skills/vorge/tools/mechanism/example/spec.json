@@ -1,0 +1,39 @@
+{
+  "grid": [4, 3],
+  "groups": [
+    { "label": "A 區", "at": [2, 0], "span": [2, 3] }
+  ],
+  "nodes": [
+    { "id": "list", "label": "內建清單", "at": [0, 0], "holds": ["builtin"] },
+    { "id": "mine", "label": "自己上傳的", "at": [0, 2], "holds": ["own"] },
+    { "id": "setting", "label": "設定", "sub": "管理介面", "at": [1, 1], "switch": false },
+    { "id": "old", "label": "在跑的工作", "sub": "三天前建的", "at": [2, 0], "span": [1, 1] },
+    { "id": "new1", "label": "新建的工作", "at": [3, 0], "hidden": true },
+    { "id": "store", "label": "這一區的設定檔", "at": [2, 2], "span": [2, 1] },
+    { "id": "new2", "label": "再新建一個", "at": [3, 1], "hidden": true }
+  ],
+  "chips": [
+    { "id": "builtin", "label": "內建", "tone": "dim" },
+    { "id": "own", "label": "自己的", "tone": "dim" },
+    { "id": "v1", "label": "合起來 v1", "tone": "accent" },
+    { "id": "v2", "label": "合起來 v2", "tone": "done" }
+  ],
+  "links": [["list", "setting"], ["mine", "setting"], ["setting", "store"]],
+  "steps": [
+    { "at": 20, "do": "switch", "node": "setting", "on": true },
+    { "at": 40, "do": "merge", "chips": ["builtin", "own"], "from": ["list", "mine"], "to": "setting", "into": "v1" },
+    { "at": 80, "do": "copy", "chip": "v1", "from": "setting", "to": "store" },
+    { "at": 120, "do": "appear", "node": "new1" },
+    { "at": 138, "do": "ping", "from": "new1", "to": "store" },
+    { "at": 196, "do": "copy", "chip": "v1", "from": "store", "to": "new1" },
+    { "at": 222, "do": "tag", "node": "new1", "text": "CONF=/etc/app/v1" },
+    { "at": 260, "do": "restart", "node": "old", "hold": ["v1"], "tag": ["CONF=/etc/app/v1"] },
+    { "at": 320, "do": "swap", "node": "setting", "chip": "v1", "with": "v2" },
+    { "at": 345, "do": "swap", "node": "store", "chip": "v1", "with": "v2" },
+    { "at": 380, "do": "appear", "node": "new2" },
+    { "at": 398, "do": "copy", "chip": "v2", "from": "store", "to": "new2" },
+    { "at": 440, "do": "switch", "node": "setting", "on": false },
+    { "at": 460, "do": "drop", "chip": "v2", "from": ["new2"] },
+    { "at": 500, "do": "restart", "node": "old", "drop": ["v1"], "untag": ["CONF=/etc/app/v1"] }
+  ]
+}

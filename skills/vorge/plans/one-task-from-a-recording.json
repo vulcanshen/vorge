@@ -1,0 +1,24 @@
+{
+ "name": "one-task-from-a-recording",
+ "for": "把一段螢幕操作做成只講一個流程、一個結果的示範片:半分鐘到五分鐘,等待拿掉、重點放大、每一步有名字",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "speed-by-kind-of-moment",
+ "sound": {
+  "narration": "recorded-voice-cleaned-sped-up-parts-muted",
+  "music": "no-music-only-narration-and-cues",
+  "loudness": { "lufs": -16, "true_peak": -1.5 }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": { "default": "gentle-crossfade" },
+ "beats": [
+  { "beat": "title", "combination": "title-card-open", "when": "title" },
+  { "each": "sections", "beats": [
+    { "each": "items", "beats": [
+      { "beat": "show", "each": "shots", "combination": "plain-recording-zoom-or-cue-never-both",
+        "by_shape": {
+         "terminal-scripted": "drawn-terminal-with-done-pills",
+         "diagram": "one-cutaway-diagram-all-film" } } ] } ] },
+  { "beat": "end", "combination": "end-card-with-credits", "when": "end_lines" }
+ ]
+}

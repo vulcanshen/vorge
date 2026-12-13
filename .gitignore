@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
+__pycache__/
 
 # 產出與重素材(輕量的 brief.yaml / decisions.md / cue-sheet.yaml 仍版控)
 projects/*/drafts/

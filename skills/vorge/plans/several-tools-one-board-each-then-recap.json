@@ -1,0 +1,22 @@
+{
+ "name": "several-tools-one-board-each-then-recap",
+ "for": "一支片介紹好幾個別人的工具(量到的是五個):每個工具先回到同一種手繪板子,再讀它的說明頁,最後一張板子把幾個排在一起回顧",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": { "narration": null, "music": null, "cues": null, "loudness": { "lufs": -16, "true_peak": -1.5 } },
+ "subtitles": null,
+ "transitions": { "default": "hard-cut-then-the-card-builds" },
+ "beats": [
+  { "beat": "open-real", "combination": "real-page-full-frame-with-highlighter-sweeps", "each": "opening_shots" },
+  { "beat": "outline", "combination": "hand-drawn-board-builds-box-by-box" },
+  { "each": "tools", "beats": [
+    { "beat": "tool-open", "combination": "hand-drawn-board-builds-box-by-box" },
+    { "each": "parts", "beats": [
+      { "beat": "read", "combination": "real-page-full-frame-with-highlighter-sweeps", "each": "shots" },
+      { "beat": "board", "combination": "hand-drawn-board-builds-box-by-box", "each": "boards" }
+    ] }
+  ] },
+  { "beat": "recap", "combination": "hand-drawn-board-builds-box-by-box" }
+ ]
+}

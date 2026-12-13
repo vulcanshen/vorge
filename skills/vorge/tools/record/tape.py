@@ -10,7 +10,10 @@ steps.json(每個鍵都是呼叫者的;沒寫的用括號裡的預設):
     "width": 1920, "height": 976, "theme": "主題名(VHS 預設)", "framerate": 30, "typing_ms": 50,
     "hidden": ["錄之前不讓觀眾看到的準備指令,一行一個(進沙盒、設提示字元、clear)"],
     "lead_in": 1.5,
-    "steps": [ { "key": "代號", "cmd": "要打的指令", "wait": 按 Enter 後等幾秒, "out_rows": 輸出幾列 } ] }
+    "steps": [ { "key": "代號", "cmd": "要打的指令", "wait": 按 Enter 後等幾秒, "out_rows": 輸出幾列,
+                 "wait_for": "(可不寫)等畫面出現這個正規表示式才往下,例如提示字元;最多等 wait 秒" } ] }
+固定等待的風險:指令比預期久,下一個指令會被打進還在跑的指令裡、等於被吃掉。等待寫寬一點(空白的地方合成時快轉),
+或對久的那一步用 wait_for。用了 wait_for 的那一步之後,log.json 的時間只是上限(標 "exact": false),合成前要從錄好的影片量。
 指令裡不能有反引號(VHS 的 Type 用它包字串)。
 """
 import json
@@ -36,15 +39,19 @@ if g("hidden"):
         tape += [f"Type `{line}`", "Enter"]
     tape += ["Sleep 2s", "Show", ""]
 tape.append(f"Sleep {int(lead * 1000)}ms")
-t, row, log = lead, 0, []
+t, row, log, exact = lead, 0, [], True
 for s in spec["steps"]:
     cmd, wait, outs = s["cmd"], s["wait"], s.get("out_rows", 0)
     assert "`" not in cmd, "指令裡不能有反引號: " + cmd
     start = t
-    tape += [f"Type `{cmd}`", "Sleep 500ms", "Enter", f"Sleep {int(wait * 1000)}ms"]
+    wf = s.get("wait_for")
+    if wf:
+        assert "/" not in wf, "wait_for 裡不能有斜線: " + wf
+        exact = False
+    tape += [f"Type `{cmd}`", "Sleep 500ms", "Enter", f"Wait+Screen@{int(wait * 1000)}ms /{wf}/" if wf else f"Sleep {int(wait * 1000)}ms"]
     t += len(cmd) * type_ms / 1000 + 0.5
     log.append({"key": s["key"], "cmd": cmd, "typeFrom": round(start, 2), "enterAt": round(t, 2), "row": row,
-                "outRow": row + 1 if outs else None, "until": round(t + wait, 2)})
+                "outRow": row + 1 if outs else None, "until": round(t + wait, 2), "exact": exact})
     t += wait
     row += 1 + outs
 tape += ["Sleep 1s"]

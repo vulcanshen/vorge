@@ -1,0 +1,56 @@
+{
+ "name": "short-feature-update-walkthrough",
+ "for": "一次功能更新、要說明的事在五件以內的說明片,三分鐘上下:開場講以前與現在,預告幾件事,實際操作一項一項給人看,最後回顧",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "footage-waits-for-anchor-words",
+ "sound": {
+  "narration": "own-voice-local-synth",
+  "music": "computed-score-under-narration",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "gentle-crossfade"
+ },
+ "beats": [
+  {
+   "beat": "title",
+   "combination": "title-card-open"
+  },
+  {
+   "beat": "compare",
+   "combination": "before-now-two-line-card",
+   "each": "compare"
+  },
+  {
+   "beat": "preview",
+   "combination": "preview-items-as-narrated",
+   "each": "items"
+  },
+  {
+   "beat": "show",
+   "combination": "product-footage-with-corner-progress",
+   "each": "items"
+  },
+  {
+   "beat": "recap",
+   "combination": "recap-list-one-row-per-section",
+   "each": "items"
+  },
+  {
+   "beat": "end",
+   "combination": "end-card-with-credits",
+   "with": [
+    "making-of-note-at-the-end"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "paged-concept-boards",
+ "for": "講一個觀念或一套步驟、全部用畫的:一張封面、十來張有頁碼的板(一張一個小題)、一張編號回顧、最後停在一句結論",
+ "theme": "neutral",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "one-narration-line-per-build-step",
+ "sound": {
+  "narration": "stock-synth-voice-audition",
+  "music": "no-music-only-narration-and-cues",
+  "loudness": {
+   "lufs": -13,
+   "true_peak": -2.7
+  }
+ },
+ "transitions": {
+  "default": "board-fades-title-fades-in"
+ },
+ "beats": [
+  {
+   "beat": "cover",
+   "combination": "cover-with-keyword-pills"
+  },
+  {
+   "each": "boards",
+   "beats": [
+    {
+     "beat": "board",
+     "combination": "one-board-adds-every-few-seconds"
+    }
+   ]
+  },
+  {
+   "beat": "recap",
+   "combination": "recap-board-numbered-rows"
+  },
+  {
+   "beat": "takeaway",
+   "combination": "hold-on-one-big-line"
+  }
+ ]
+}

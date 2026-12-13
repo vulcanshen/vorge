@@ -1,0 +1,54 @@
+{
+ "name": "neutral",
+ "note": "中性的預設。配方複製一份改值;鍵不能少。",
+ "colors": {
+  "bg": "#101216",
+  "ink": "#e8eaee",
+  "title": "#ffffff",
+  "dim": "#8b919c",
+  "accent": "#5b8def",
+  "accent_on_dark": "#8fb0ff",
+  "warn": "#e0b050",
+  "bar": "#1b1e25",
+  "bar_dots": "#3a3f4a",
+  "card": "#161920",
+  "border": "#3a3f4a",
+  "before_bg": "#3a3f4a",
+  "before_text": "#c8ccd4",
+  "now_bg": "#5b8def",
+  "now_text": "#ffffff",
+  "idle_bg": "#1b1e25",
+  "idle_border": "#4a505c",
+  "active_bg": "#22324f",
+  "active_border": "#5b8def",
+  "done_bg": "#1f3d2b",
+  "done_border": "#4caf72"
+ },
+ "fonts": [
+  "PingFang TC",
+  "Noto Sans CJK TC",
+  "sans-serif"
+ ],
+ "mono": [
+  "SF Mono",
+  "Menlo",
+  "monospace"
+ ],
+ "sizes": {
+  "subtitle": 40,
+  "title": 96,
+  "section_name": 80,
+  "item": 36,
+  "capsule": 26,
+  "small": 24
+ },
+ "layout": {
+  "window_bar_height": 56,
+  "subtitle_area_height": 128,
+  "edge": 48
+ },
+ "line": {
+  "box_width": 5,
+  "box_radius": 10
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "name": "others-tool-read-from-its-pages-with-card-inserts",
+ "for": "介紹一個不是自己做的工具:拿它的說明頁與產品畫面當主畫面,用螢光筆帶著讀,每隔約一分鐘插一張畫出來的卡把剛念過的變成一句話或一個數字",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": { "narration": null, "music": null, "cues": null, "loudness": { "lufs": -16, "true_peak": -1.5 } },
+ "subtitles": null,
+ "transitions": { "default": "hard-cut-then-the-card-builds" },
+ "beats": [
+  { "beat": "open-real", "combination": "terminal-window-on-wallpaper", "when": "opening_scene",
+    "by_shape": { "page": "real-page-full-frame-with-highlighter-sweeps" } },
+  { "beat": "problem", "combination": "concept-card-between-page-shots", "each": "problem_cards",
+    "by_shape": { "line": "two-colour-line-card", "number": "big-number-card" } },
+  { "beat": "name", "combination": "product-name-card-with-pills", "when": "name_card" },
+  { "each": "sections", "beats": [
+    { "beat": "read", "combination": "real-page-full-frame-with-highlighter-sweeps", "each": "shots",
+      "by_shape": { "terminal": "terminal-window-on-wallpaper" } },
+    { "beat": "card", "combination": "concept-card-between-page-shots", "each": "cards",
+      "by_shape": { "line": "two-colour-line-card", "number": "big-number-card" } }
+  ] },
+  { "beat": "audiences", "combination": "three-audience-cards-then-logo", "when": "audiences" },
+  { "beat": "end", "combination": "product-name-card-with-pills" }
+ ]
+}

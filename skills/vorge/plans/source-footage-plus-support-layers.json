@@ -1,0 +1,17 @@
+{
+ "name": "source-footage-plus-support-layers",
+ "for": "使用者有自己的素材(訪談、產品畫面、螢幕錄影),要加上圖解、數字卡、字幕這些輔助:素材當主角,輔助只補素材講不清楚的地方",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "main-cut-first-then-layers",
+ "sound": { "narration": "speech-taken-from-the-footage", "music": "low-music-under-recorded-speech", "loudness": { "lufs": -16 } },
+ "subtitles": "subtitles-burned-in",
+ "transitions": { "default": "gentle-crossfade" },
+ "beats": [
+  { "each": "sections", "beats": [
+    { "beat": "chapter", "combination": "full-page-chapter-card", "when": "sections > 1" },
+    { "beat": "carry", "each": "shots", "combination": "source-footage-with-at-most-two-overlays",
+      "by_shape": { "number": "big-number-card", "diagram": "one-cutaway-diagram-all-film", "no-footage": "one-visual-per-spoken-point" } } ] },
+  { "beat": "end", "combination": "end-card-with-credits" }
+ ]
+}

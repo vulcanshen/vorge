@@ -1,0 +1,21 @@
+{
+ "name": "small-cast-four-shot-story",
+ "for": "一兩個卡通角色演一小段故事的短片:吉祥物講解、角色對話、跟著音樂演;角色是拆成零件、可以重複用的",
+ "theme": "neutral",
+ "frame": { "width": 1920, "height": 1080, "fps": 30 },
+ "timing": "change-on-sentence-start-land-on-keyword",
+ "sound": {
+  "narration": "no-narration-only-picture-text-music",
+  "music": "pick-from-licensed-library",
+  "loudness": { "lufs": -16, "true_peak": -1.5 }
+ },
+ "transitions": { "default": "hard-cut-on-the-beat" },
+ "beats": [
+  { "beat": "establish", "combination": "character-acting-on-a-backdrop" },
+  { "each": "sections", "beats": [
+    { "beat": "action", "combination": "character-acting-on-a-backdrop" },
+    { "beat": "reaction", "combination": "character-acting-on-a-backdrop" } ] },
+  { "beat": "resolution", "combination": "character-acting-on-a-backdrop" },
+  { "beat": "end", "combination": "end-card-with-credits", "when": "end_lines" }
+ ]
+}

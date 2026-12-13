@@ -1,0 +1,33 @@
+{
+ "name": "short-clips-from-long-recording",
+ "for": "手上有一支已經錄好的長片(講座、訪談、直播、簡報),要挑出好幾支各自獨立、一開頭就抓人的短片",
+ "theme": "neutral",
+ "frame": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "timing": "clip-clock-starts-at-clip-in-point",
+ "sound": {
+  "narration": "speech-taken-from-the-footage",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1.5
+  }
+ },
+ "subtitles": "subtitles-burned-in",
+ "transitions": {
+  "default": "hard-cut-on-the-beat"
+ },
+ "beats": [
+  {
+   "each": "clips",
+   "beats": [
+    {
+     "beat": "clip",
+     "combination": "speaker-clip-with-hook-line-and-captions"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "name": "bold-flat-dark-violet",
+ "note": "學來的(一套開源的 AI 做片流程),沒做過。深藍黑的底、紫當主色、桃紅與青當點綴;平面色塊、幾何、有彈性、節奏快。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#0F172A",
+  "ink": "#F8FAFC",
+  "title": "#F8FAFC",
+  "dim": "#64748B",
+  "accent": "#7C3AED",
+  "accent_on_dark": "#C4B5FD",
+  "warn": "#F59E0B",
+  "bar": "#1E293B",
+  "bar_dots": "#64748B",
+  "card": "#1E293B",
+  "border": "#7C3AED",
+  "before_bg": "#1E293B",
+  "before_text": "#F8FAFC",
+  "now_bg": "#7C3AED",
+  "now_text": "#F8FAFC",
+  "idle_bg": "#1E293B",
+  "idle_border": "#64748B",
+  "active_bg": "#1C204F",
+  "active_border": "#7C3AED",
+  "done_bg": "#1E293B",
+  "done_border": "#10B981"
+ },
+ "fonts": ["Space Grotesk", "PingFang TC", "Noto Sans CJK TC", "sans-serif"],
+ "mono": ["Fira Code", "monospace"],
+ "sizes": { "subtitle": 40, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 48 },
+ "line": { "box_width": 5, "box_radius": 12 },
+ "extra": {
+  "mood": ["有活力", "現代", "大膽"],
+  "pace": "快",
+  "suits": "社群上的解說短片、直式短片、產品發表、新創的簡報",
+  "composition": "滿版到邊、取景大膽、主體偏離中心製造動感",
+  "texture": "平面色塊、幾何形狀;只有底可以用漸層",
+  "palette": { "primary": ["#7C3AED", "#4F46E5"], "accent": ["#EC4899", "#06B6D4"], "muted": "#64748B" },
+  "chart_palette": ["#7C3AED", "#EC4899", "#06B6D4", "#F59E0B", "#10B981", "#EF4444"],
+  "typography": {
+   "heading": { "font": "Space Grotesk", "weight": 700, "tracking_em": -0.03 },
+   "body": { "font": "Space Grotesk", "weight": 400, "line_height": 1.5 },
+   "stat": { "font": "Space Grotesk", "weight": 800, "size_multiplier": 4.0 },
+   "scale": { "name": "perfect_fourth", "ratio_usual": 1.333 },
+   "weights": { "title": 800, "heading": 700, "body": 400, "caption": 300 }
+  },
+  "motion": {
+   "transitions": ["wipe-left", "zoom-in", "morph", "cut"],
+   "style": "彈、會過頭",
+   "spring_as_written": [1, 80, 10],
+   "min_scene_hold_seconds": 1.5,
+   "max_scene_hold_seconds": 8,
+   "text_card_hold_seconds": 2.5,
+   "stat_card_hold_seconds": 2.0,
+   "transition_duration_seconds": 0.3,
+   "entrance": { "what": "放大彈進來", "scale": [0.8, 1.05, 1.0] },
+   "exit": { "what": "縮小淡出" }
+  },
+  "audio": {
+   "voice": "有活力、像聊天、稍快、年輕",
+   "music": "低傳真的節拍、電子、往前推的節奏",
+   "music_volume": 0.12,
+   "cues": "有力的彈音、風聲;關鍵的地方用故障般的音效",
+   "ducking_threshold_db": -4
+  },
+  "overlays": {
+   "stat_card": { "bg": "#1E293B", "border": "#7C3AED", "radius": 12, "shadow": "0 0 20px rgba(124,58,237,0.3)" },
+   "key_term": { "bg": "#1C204F", "text": "#C4B5FD", "radius": 6 },
+   "code_block": { "bg": "#0F172A", "text": "#E2E8F0", "highlight": "#EC4899" }
+  },
+  "diagram_look": "深底上發亮的外框線、圓角矩形、發光的連線",
+  "image_look": { "want": "平面向量插圖、大膽的顏色、深色的底、幾何形狀", "avoid": "照片般寫實、水彩、復古、灰濁的顏色、白底" },
+  "rules": [
+   "所有的字對比至少 4.5:1",
+   "同一個畫面最多 4 種顏色(深色的底算一種)",
+   "字在 720 高的手機畫面上讀得出來(字要放大)",
+   "每個場景至少一樣東西在動",
+   "每 2 到 3 秒出現一樣新的東西",
+   "每次大的轉場都配一個音效",
+   "強調的地方用很亮的點綴色"
+  ],
+  "colour_rules": { "harmony": "split-complementary", "contrast_validation": true, "colourblind_safe": true },
+  "known_issue": "來源在工具的注意事項裡提到這個字型在它的一台算圖機器上會悄悄換成別的字型;用之前先確認字型真的被載入。",
+  "derived_keys": {
+   "title": "推的(用字色)", "accent_on_dark": "來源的關鍵詞標籤字色", "warn": "來源圖表色的第四個",
+   "bar": "來源的數字卡底", "bar_dots": "來源的次要色", "card": "來源的數字卡底", "border": "來源的數字卡框",
+   "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源圖表色的第五個(綠)",
+   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+  }
+ }
+}
