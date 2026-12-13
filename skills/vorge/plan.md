@@ -39,22 +39,11 @@ Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)
 - `combination`、`transitions`、`timing`、`sound`、`subtitles` 的值都是成員檔的檔名。**plan 裡不出現機器的名字、不出現顏色與字級、不出現這支片的字。**
 - `each`:這個位置照 content 的那一個清單重複;`when`:條件不成立就跳過。
 - 配方要覆寫某個成員的參數(只限那個成員檔「參數」一節列出來的),寫在 beat 上的 `"with": { … }`。
-- **`still`(plan 頂層,可不寫)**:寫 `true` 時這份 plan 做出來的是不動的版本(草稿)。每個 combination 只畫它進場動畫演完的那個樣子,字一次出現;不畫 content 的 `anchors`(框、推近)、不畫快轉標籤、不畫角落的進度與打勾。錄影照樣播。會動的圖用 `by_shape` 換成 `static-diagram-with-numbered-steps`。
-- **`sound` 可以整個寫成一個名字**:`"sound": "silent-no-audio-track"`(整支片沒有聲音軌)。
+- **`delivery_speed`(plan 頂層,可不寫,預設 1)**:成品整支的播放速度,例如 `1.25`。寫了它,**交出去的只有加速後那一份**。plan 的 `limits`、每秒幾個字、成員檔裡的秒數都仍然講原速;做法與哪一項在哪一份量,見 build.md「5b. 整支加速」。跟「快轉」是兩回事:快轉是片中某一段錄影比旁白快,整支加速是最後一步、聲音也一起。
 - `by_shape`:同一個位置,畫面的形狀不同時換哪個 combination。**每個 shot 是哪種形狀由做片的一方定**(寫 content 的 shots 時定:有 `panes` 就是 `two-panes`,`shape` 寫 `diagram` 就是流程圖,其餘用預設),不問使用者,配方的 plan 也不用每個 shot 寫死。
 - `formula`:這份 plan 屬於哪一份配方(下面「配方」一節)。Vorge 開工前讀配方的 `spec`(哪些事已經定了、界線)與 `rules`,錄影前讀 `memo`。配方的檔 Vorge 不改。**舊寫法**(2026-12-13 以前):plan 上直接寫 `"brand": { "name", "spec", "rules", "recording_notes" }`,四個都是絕對路徑;還讀得到,意思一樣,新的不要這樣寫。
 - **用誰的聲音不寫在 plan。** plan 的 `sound.narration` 只寫預設的做法;這支片實際用誰的聲音、他的同意,寫在 content 的 `narration`(每支片問,上一支的同意不延伸)。
 - plan 用到的每個成員都要有「定義」那一節;沒有的,產出 plan 的時候就要補(見 `members.md`)。
-
-## 一個片子資料夾、同一份 content、好幾個方案
-
-一份配方可以有好幾個方案(例如先出草稿、再出正式版),同一支片兩個都要跑:
-
-- 片子資料夾裡 `plan.json` 是正式的那一份。其他的叫 `plan.<方案名>.json`(例:`plan.silent-draft.json`),方案名跟 `formula.json` 的 `plans` 裡的鍵一樣。
-- `content.json`、`memo.md`、錄影(`rec/`)只有一份,所有方案共用。**content 照最完整的那個方案寫**(anchors、`diagram`、`expect` 都寫),草稿的方案用不到的就不讀。
-- 叫 Vorge 做哪一個:指令後面寫方案名(「做 silent-draft」);沒寫就是 `plan.json`。
-- 產物:`plan.json` 的在 `out/`,其他的在 `out/<方案名>/`。紀錄裡寫這一版是哪個方案做的。
-- 草稿用的錄影照正式版的規格錄(頁面大小、標記都打),內容沒改的段落正式版直接沿用,不重錄。
 
 ## 配方(formula)
 

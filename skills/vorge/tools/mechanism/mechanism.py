@@ -47,6 +47,10 @@ def place(spec, word_time, start, anchors=None):
     return spec
 
 
+def text_width(text, size):
+    return sum(size if ord(ch) > 0x2E7F else size * 0.6 for ch in text)
+
+
 def check(spec):
     errs, rows = [], []
     nodes = {n["id"]: n for n in spec["nodes"]}
@@ -144,6 +148,19 @@ def check(spec):
             need = text + (4 + SIZE["chipH"] + SIZE["pad"] if peak[i][0] else 12)
             if need > h:
                 errs.append(f"方塊 {i}:高 {h:.0f},裡面的字{'與膠囊' if peak[i][0] else ''}要 {need:.0f},會疊在一起(把 rect 開高、少一列,或拿掉副標)")
+        # 字寬是估的(中文字算一個字高、其他算 0.6 個),不是照字型量的:寧可多報。方塊多寬是 rect 與 span 決定的
+        for i, n in nodes.items():
+            w = n.get("span", [1, 1])[0] * spec["rect"]["w"] / cols - 56 - 2 * SIZE["pad"]
+            texts = [("名字", n["label"], SIZE["label"], w - (58 + SIZE["pad"] if "switch" in n else 0))]
+            if n.get("sub"):
+                texts.append(("副標", n["sub"], SIZE["sub"], w))
+            for t in dict.fromkeys(list(n.get("tags", [])) + [x for st in spec["steps"] if st.get("node") == i
+                                                               for x in ([st["text"]] if st.get("do") == "tag" else as_list(st.get("tag")) if st.get("do") == "restart" else [])]):
+                texts.append(("一行字", t, SIZE["tag"], w))
+            for what, text, size, room in texts:
+                need = text_width(text, size)
+                if need > room:
+                    errs.append(f"方塊 {i} 的{what}「{text}」:估寬 {need:.0f},方塊裡只有 {room:.0f},會被切掉或疊到旁邊(改短、把方塊的 span 開寬,或少一欄)")
     return rows, errs, {i: {"shown": shown[i], "holds": holds[i], "tags": tags[i]} for i in nodes}
 
 

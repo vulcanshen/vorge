@@ -1,8 +1,10 @@
 """Crop the life of appearances found by births.py, so you can LOOK at what each one is and how it comes in.
 
 usage: python3 -I strips.py <video.mp4> <births_dir> <out.jpg> <id> [<id> ...]
-       python3 -I strips.py <video.mp4> <births_dir> <out_dir> --all [--rows 10] [--min-area 600]
+       python3 -I strips.py <video.mp4> <births_dir> <out_dir> --all [--rows 10] [--min-area 600] [--skip-band y0,y1]
                                          (every appearance at least that big, 10 to a picture: all-000.jpg ...)
+                                         (--skip-band: leave out appearances whose box lies wholly between those two
+                                          source-pixel rows, e.g. burned-in subtitles; their ids go to skipped-band.txt)
        python3 -I strips.py <video.mp4> <births_dir> <out.jpg> --kind wipe [--n 8]     (n of that kind, spread over the film)
 
 One row an appearance. Tiles left to right: 2 frames before it starts, then its way in (every frame when it takes
@@ -19,7 +21,16 @@ if "--all" in sys.argv:
     a = sys.argv
     per = int(a[a.index("--rows") + 1]) if "--rows" in a else 10
     mina = int(a[a.index("--min-area") + 1]) if "--min-area" in a else 600
-    ids = [l.split("\t")[0] for l in (bd / "births.tsv").read_text().splitlines()[1:] if int(l.split("\t")[7]) >= mina]
+    band = [int(x) for x in a[a.index("--skip-band") + 1].split(",")] if "--skip-band" in a else None   # y0,y1 in source px
+    rows = [l.split("\t") for l in (bd / "births.tsv").read_text().splitlines()[1:]]
+    rows = [r for r in rows if int(r[7]) >= mina]
+    inband = lambda r: band and band[0] <= int(r[6].split(",")[1]) and int(r[6].split(",")[3]) <= band[1]
+    skipped = [r[0] for r in rows if inband(r)]
+    ids = [r[0] for r in rows if not inband(r)]
+    if band:
+        Path(out).mkdir(parents=True, exist_ok=True)
+        (Path(out) / "skipped-band.txt").write_text("\n".join(skipped) + "\n")
+        print(f"{len(skipped)} appearances wholly inside y {band[0]}-{band[1]} not cropped (ids in {out}/skipped-band.txt)")
     Path(out).mkdir(parents=True, exist_ok=True)
     for i in range(0, len(ids), per):
         subprocess.run([sys.executable, "-I", "-B", __file__, v, str(bd), f"{out}/all-{i // per:03d}.jpg"] + ids[i:i + per], check=True, stdout=subprocess.DEVNULL)
