@@ -13,7 +13,7 @@ Vorge 是一個 hub:它跟你討論、弄懂你要做什麼片,再幫你挑適�
 
 ## 狀態
 
-第一版剛能跑,還沒用它從頭做過任何一支片。設計在 `docs/01-architecture.md`。
+第一版剛能跑。
 
 不安裝、直接試(在你產品的專案資料夾裡):
 
@@ -33,13 +33,10 @@ claude --plugin-dir <這個 repo 的路徑>
 ## 結構
 
 ```
-docs/01-architecture.md   架構與所有決定
-docs/cases/        Vorge 自己做過的片,拆解後的經驗
-docs/cases/collected/  向別的專案問來的做片經驗(Vorge 沒做過、沒驗證)
-docs/tests/        實際測過的工具紀錄
-docs/research/     向別的專案學來的做法(筆記)
-docs/playbooks/    做片時照著走的檢查清單(一種片一份,檔名跟對應的案例一樣)
-.vorge/            只在本機、不進 git;`hold/` 放判斷不了能不能公開的東西
+.claude-plugin/    plugin 的設定
+skills/vorge/      做片的流程、成員(零件)、工具、做法清單(`playbooks/`)
+skills/formula/    建立與修改配方
+.vorge/            只在本機、不進 git
 ```
 
 ## 檔案會放在哪
