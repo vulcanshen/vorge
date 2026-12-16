@@ -1,6 +1,6 @@
 {
  "name": "bold-flat-dark-violet",
- "note": "學來的(一套開源的 AI 做片流程),沒做過。深藍黑的底、紫當主色、桃紅與青當點綴;平面色塊、幾何、有彈性、節奏快。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "note": "學來的,沒做過。深藍黑的底、紫當主色、桃紅與青當點綴;平面色塊、幾何、有彈性、節奏快。neutral 有而學來的值沒有的鍵是從學來的顏色推的,列在 extra.derived_keys。",
  "colors": {
   "bg": "#0F172A",
   "ink": "#F8FAFC",
@@ -80,14 +80,14 @@
    "強調的地方用很亮的點綴色"
   ],
   "colour_rules": { "harmony": "split-complementary", "contrast_validation": true, "colourblind_safe": true },
-  "known_issue": "來源在工具的注意事項裡提到這個字型在它的一台算圖機器上會悄悄換成別的字型;用之前先確認字型真的被載入。",
+  "known_issue": "學來的注意事項:這個字型在某些算圖機器上會悄悄換成別的字型;用之前先確認字型真的被載入。",
   "derived_keys": {
-   "title": "推的(用字色)", "accent_on_dark": "來源的關鍵詞標籤字色", "warn": "來源圖表色的第四個",
-   "bar": "來源的數字卡底", "bar_dots": "來源的次要色", "card": "來源的數字卡底", "border": "來源的數字卡框",
+   "title": "推的(用字色)", "accent_on_dark": "學來的關鍵詞標籤字色", "warn": "學來的圖表色的第四個",
+   "bar": "學來的數字卡底", "bar_dots": "學來的次要色", "card": "學來的數字卡底", "border": "學來的數字卡框",
    "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
-   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源圖表色的第五個(綠)",
-   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
-   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "學來的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "學來的圖表色的第五個(綠)",
+   "fonts": "第一個是學來的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;學來的只有字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "學來的數字卡圓角"
   }
  }
 }

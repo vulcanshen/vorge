@@ -1,6 +1,6 @@
 # plan 與 content:格式
 
-Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)、**實現 plan**(把它做成片)。這個檔定義兩份資料長什麼樣。
+Vorge 對外只做兩件事:**產出 plan**(跟使用者或配方談出來)、**實現 plan**(把它做成片)。這個檔定義兩份資料長什麼樣。
 
 - **plan**(可以重複用):這一種片怎麼組。不含任何一支片自己的字。
 - **content**(每支片一份):這支片要講什麼。不含怎麼呈現。
@@ -66,7 +66,7 @@ Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)
 - 沒寫的那幾樣用 Vorge 的預設:theme 用 `neutral`,`spec` 沒有就每支片照 guard.md 問,`rules` 沒有就用 build.md 與成員檔的數值。
 - `memo`(備忘;2026-12-13 以前叫 `recording_notes`「備忘」,舊鍵名與舊檔名都還讀)是錄影前要知道的事。配方裡的是**產品通用**的那一份(每支片都會遇到的事)。**這一支片自己的**(哪個環境、哪一版、頁面大小、這支片的登入與入鏡)不在配方裡:放片子的資料夾、跟 `plan.json` 同一層,檔名固定 `memo.md`;有這個檔 Vorge 錄影前就讀,不用誰另外交代。plan 不指它,因為 plan 是配方的、很多支片共用。
 - 放哪裡:使用者自己的在 `~/.vorge/formulas/<名字>/`,只給一個專案用的在 `<專案>/.vorge/formulas/<名字>/`,harness 的放它自己那邊。
-- 以前這一包叫「品牌」(欄位 `brand`)。2026-12-13 改名:同一個人會有好幾份,叫品牌不對(N58)。
+- 以前這一包叫「品牌」(欄位 `brand`)。2026-12-13 改名:同一個人會有好幾份,叫品牌不對。
 
 ## content.json
 
@@ -110,12 +110,12 @@ Vorge 對外只做兩件事(N47):**產出 plan**(跟使用者或配方談出來)
 
 ## 學來的 plan 用到、格式還沒正式收的
 
-`plans/` 裡除了 `sectioned-feature-walkthrough`,其餘十二份是從一套開源的 AI 做片流程拆的,沒做過。它們用到下面這些,**預覽工具還不認得**;第一次用哪一份,先把它用到的補進上面的格式與 `tools/preview/`。
+`plans/` 裡除了 `sectioned-feature-walkthrough`,其餘十二份是學來的,沒做過。它們用到下面這些,**預覽工具還不認得**;第一次用哪一份,先把它用到的補進上面的格式與 `tools/preview/`。
 
 - **content 的清單**(`each` 指到的):`slots`、`cards`、`proofs`、`build_shots`、`clips`、`highlights`、`quotes`、`chapters`、`segments`、`locales`。每份 plan 的 .md 寫了它要的清單裡每一筆有哪些欄位。
 - **`by_shape` 的形狀**:`number`、`numbers`、`chart`、`compare`、`comparison`、`code`、`picture`、`drawn`、`analogy`、`statement`、`transformation`、`showcase`、`terminal-scripted`;以及三個其實不是畫面形狀、是整支片的情況的:`has-video`/`no-footage`、`dubbed`、`no-presenter`。後面這三個之後要換成 `when`。
 - **一份 plan 出很多支、或好幾種畫面比例**:`frame` 現在只有一組,做這種片之前要先定怎麼寫。
 - **theme 多帶的鍵**:學來的五套 theme 把圖表色(有順序)、每種卡停幾秒、轉場准用哪幾種與多長、字重、大數字的倍數、配樂音量放在 `extra`。`neutral.json` 還沒有這些;最先該補的是圖表色與每種卡停幾秒。
-- **響度**:來源多一條「分章量,章與章差不到 2 LU」,以及一批多支時彼此也要比。
-- **`null`**:從別人的片逐格拆出來的 plan,聲音與字幕量不到的欄位寫 `null`(聽不到)。用這份 plan 之前先定成一個成員。
-- 逐格拆出來的六份 plan 另外用到的 content 清單:`boards`、`pills`、`cards`、`recap_rows`、`problem_cards`、`chapters`;形狀:`stack`、`cutaway`、`quote`、`page`、`terminal`、`line`。
+- **響度**:多一條「分章量,章與章差不到 2 LU」,以及一批多支時彼此也要比。
+- **`null`**:學來的 plan,聲音與字幕量不到的欄位寫 `null`。用這份 plan 之前先定成一個成員。
+- 其中六份 plan 另外用到的 content 清單:`boards`、`pills`、`cards`、`recap_rows`、`problem_cards`、`chapters`;形狀:`stack`、`cutaway`、`quote`、`page`、`terminal`、`line`。
