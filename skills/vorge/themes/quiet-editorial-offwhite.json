@@ -1,6 +1,6 @@
 {
  "name": "quiet-editorial-offwhite",
- "note": "學來的(一套開源的 AI 做片流程),沒做過。米白的底、炭黑的字、克制的鈷藍;不對稱的編輯版面、大邊距、一個畫面一個焦點。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "note": "學來的,沒做過。米白的底、炭黑的字、克制的鈷藍;不對稱的編輯版面、大邊距、一個畫面一個焦點。neutral 有而學來的值沒有的鍵是從學來的顏色推的,列在 extra.derived_keys。",
  "colors": {
   "bg": "#F9FAFB",
   "ink": "#111827",
@@ -34,7 +34,7 @@
   "pace": "從容",
   "suits": "給投資人的近況、專家的解說、產品的敘事、要人信任的發表片",
   "read": "沉穩的專家解說:有份量、可信、裝飾少",
-  "taste": { "visual_variance": 4, "motion_intensity": 3, "information_density": 5, "scale_note": "來源沒寫滿分是多少" },
+  "taste": { "visual_variance": 4, "motion_intensity": 3, "information_density": 5, "scale_note": "沒寫滿分是多少" },
   "composition": "不對稱的編輯格線、大邊距、嚴格對齊、一個畫面一個焦點",
   "layout_variation": "三種版面輪著用:左右分欄的編輯版、置中的證據版、滿版的產品或細節",
   "texture": "平的霧面色塊、細的分隔線;只有素材影像需要統一時才加很淡的顆粒",
@@ -86,12 +86,12 @@
   "before_batch": "每一種場景先做一張定調的靜態圖,確認了再做整批",
   "colour_rules": { "harmony": "analogous", "contrast_validation": true, "colourblind_safe": true },
   "derived_keys": {
-   "title": "推的(用字色)", "accent_on_dark": "來源程式碼區塊(深底)上的強調色", "warn": "來源沒有警示色,暫用主強調色;要用警示時先補一個顏色",
-   "bar": "來源的數字卡底", "bar_dots": "來源的數字卡框", "card": "來源的數字卡底", "border": "來源的數字卡框",
-   "before_bg": "來源的第二個主色", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
-   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源的第二個點綴色(藍綠)",
-   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
-   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+   "title": "推的(用字色)", "accent_on_dark": "學來的程式碼區塊(深底)上的強調色", "warn": "學來的沒有警示色,暫用主強調色;要用警示時先補一個顏色",
+   "bar": "學來的數字卡底", "bar_dots": "學來的數字卡框", "card": "學來的數字卡底", "border": "學來的數字卡框",
+   "before_bg": "學來的第二個主色", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "學來的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "學來的第二個點綴色(藍綠)",
+   "fonts": "第一個是學來的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;學來的只有字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "學來的數字卡圓角"
   }
  }
 }

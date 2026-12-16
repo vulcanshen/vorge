@@ -1,6 +1,6 @@
 {
  "name": "hand-painted-watercolour-night",
- "note": "學來的(一套開源的 AI 做片流程),沒做過。深夜藍的底、森林綠、暖金與粉的點綴,手繪水彩的質感。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "note": "學來的,沒做過。深夜藍的底、森林綠、暖金與粉的點綴,手繪水彩的質感。neutral 有而學來的值沒有的鍵是從學來的顏色推的,列在 extra.derived_keys。",
  "colors": {
   "bg": "#0A0A1A",
   "ink": "#F5F0E8",
@@ -89,14 +89,14 @@
   ],
   "colour_rules": { "harmony": "analogous", "contrast_validation": true, "colourblind_safe": true },
   "derived_keys": {
-   "title": "來源的段名用字色",
-   "warn": "來源沒有警示色,借粉色",
-   "bar": "來源的第二個主色", "bar_dots": "來源的次要色",
-   "card": "來源的數字卡底(原本是 70% 不透明)", "border": "來源的數字卡框",
+   "title": "學來的段名用字色",
+   "warn": "學來的沒有警示色,借粉色",
+   "bar": "學來的第二個主色", "bar_dots": "學來的次要色",
+   "card": "學來的數字卡底(原本是 70% 不透明)", "border": "學來的數字卡框",
    "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
-   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的第一個主色", "active_border": "推的", "done_bg": "推的", "done_border": "推的",
-   "fonts": "第一個是來源的內文字型(沒有中文字),後面三個沿用 neutral",
-   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "學來的第一個主色", "active_border": "推的", "done_bg": "推的", "done_border": "推的",
+   "fonts": "第一個是學來的內文字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;學來的只有字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "學來的數字卡圓角"
   }
  }
 }

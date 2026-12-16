@@ -1,6 +1,6 @@
 {
  "name": "clean-light-blue",
- "note": "學來的(一套開源的 AI 做片流程),沒做過。白底、深灰字、一個藍當主色,琥珀與綠當點綴;乾淨、可信。neutral 有而來源沒有的鍵是從來源的顏色推的,列在 extra.derived_keys。",
+ "note": "學來的,沒做過。白底、深灰字、一個藍當主色,琥珀與綠當點綴;乾淨、可信。neutral 有而學來的值沒有的鍵是從學來的顏色推的,列在 extra.derived_keys。",
  "colors": {
   "bg": "#FFFFFF",
   "ink": "#1F2937",
@@ -80,12 +80,12 @@
   ],
   "colour_rules": { "harmony": "analogous", "contrast_validation": true, "colourblind_safe": true },
   "derived_keys": {
-   "title": "推的(用字色)", "accent_on_dark": "來源程式碼區塊(深底)上的強調色", "warn": "來源的第一個點綴色",
-   "bar": "來源的數字卡底", "bar_dots": "來源的次要色", "card": "來源的數字卡底", "border": "來源的數字卡框",
+   "title": "推的(用字色)", "accent_on_dark": "學來的程式碼區塊(深底)上的強調色", "warn": "學來的第一個點綴色",
+   "bar": "學來的數字卡底", "bar_dots": "學來的次要色", "card": "學來的數字卡底", "border": "學來的數字卡框",
    "before_bg": "推的", "before_text": "推的", "now_bg": "推的", "now_text": "推的",
-   "idle_bg": "推的", "idle_border": "推的", "active_bg": "來源的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "來源的第二個點綴色(綠)",
-   "fonts": "第一個是來源的字型(沒有中文字),後面三個沿用 neutral",
-   "sizes": "沿用 neutral;來源只給字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "來源的數字卡圓角"
+   "idle_bg": "推的", "idle_border": "推的", "active_bg": "學來的關鍵詞標籤底", "active_border": "推的", "done_bg": "推的", "done_border": "學來的第二個點綴色(綠)",
+   "fonts": "第一個是學來的字型(沒有中文字),後面三個沿用 neutral",
+   "sizes": "沿用 neutral;學來的只有字級之間的比例", "layout": "沿用 neutral", "line.box_width": "沿用 neutral", "line.box_radius": "學來的數字卡圓角"
   }
  }
 }

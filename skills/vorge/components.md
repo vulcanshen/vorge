@@ -25,7 +25,7 @@ Vorge 不認識任何系列。有人帶著 plan 來,就照做;沒有人帶,就�
 | `keycap-strip` | #tui #keyboard | 畫面下方一條,按過的鍵排成鍵帽,最新的亮、舊的淡出 | catalog 位置 5 | 清單 04 | `tools/tui-film/` | 沒有 |
 | `series-outro` | #series #outro | 同系列共用的片尾,分兩層:共用層定時機、旁白、卡片與規則;成員層定按哪個鍵、用哪個畫面 | catalog 位置 10 | 清單 04(片尾留給平台的時段不必靜止) | 接片尾在 `tools/tui-film/join.py`;共用層屬於系列,不進 plugin | 沒有 |
 | `append-segment` | #series #outro | 把一段接到另一段後面:章節、字幕位移、響度、接點沒有黑格與截斷的尾音 | — | 還沒寫成檔(做過 1 次:前一段留尾音疊到後一段開頭、前一段不淡到黑、先比對出混音的延遲再接、抽格照畫格編號驗),還沒寫進清單 | 沒有 | — |
-| `frame-teardown` | #learn | 逐格拆別人的片:量每一格的變化、每次大變化後抽一格、每張板換掉前抽一格 | — | catalog 第 3 節;分析影片一律逐格 | `tools/teardown/`(四支,跑過約 60 支片) | — |
+| `frame-teardown` | #learn | 逐格拆一支片:量每一格的變化、每次大變化後抽一格、每張板換掉前抽一格 | — | catalog 第 3 節;分析影片一律逐格 | `tools/teardown/`(四支) | — |
 | `record-with-log` | #screen-recording #footage | 錄瀏覽器或終端機時同時留一份紀錄(點擊、游標、要標註的區塊、每個指令的時間與列),合成時靠它畫框與排時間 | catalog 位置 6 | 清單 01 | `tools/record/`、`tools/screen-film/`(做過 1 支;搬進來後在假網頁上跑過一次) | — |
 | `side-by-side-check` | #check | 跟參考片並排比對:先確認兩邊對到同一步;同一個元件出現幾次每次都抽 | — | `talk.md`、清單 04 | — | — |
 | `idle-gap-check` | #check | 沒有旁白、沒有按鍵、沒有換卡的時間不超過 4 秒 | — | 清單 04 | 沒有 | — |

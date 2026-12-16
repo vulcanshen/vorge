@@ -27,7 +27,7 @@ argument-hint: [想做的影片]
 | [handoff.md](handoff.md) | 別的 skill 給了一個 `handoff.json` 的路徑,或片子的資料夾裡有一個的時候(舊的交接方式,還在用) |
 | [records.md](records.md) | 要讀或寫 `.vorge/` 的紀錄的時候 |
 | [components.md](components.md) | 要查不是呈現方式的做法與檢查放在哪的時候 |
-| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器與終端機、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它)、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆別人的片 |
+| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器與終端機、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它)、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆一支片 |
 
 **Vorge 自己的資料夾是 `${CLAUDE_PLUGIN_ROOT}`。** 檔案裡寫的 `<vorge>` 指的就是這個路徑。做法清單在 `${CLAUDE_PLUGIN_ROOT}/skills/vorge/playbooks/`。
 
@@ -49,7 +49,7 @@ argument-hint: [想做的影片]
 
 - 從 `plans/` 現成的幾份挑最接近的介紹給他(catalog.md);沒有合適的,用 `combinations/` 組一份新的,告訴他他是第一個。
 - **成色照實講,做過的排前面。** 學來的 plan(catalog.md 第 1 節最後那張表)要明說「這款 Vorge 沒做過,你是第一個」;它用到的 content 欄位預覽工具還不認得(plan.md 最後一節),開工前先補。素材要靠生成或圖庫的款式,先看這台電腦有沒有對應的工具(`~/.vorge/tools.json`),沒有就先講,不要談完才發現做不出來。
-- 學來的成員被選進 plan 時,它的數值是來源寫的:第一次用,做完照量到的值改回成員檔,標籤從 `#learned` 改成 `#made`。
+- 學來的成員被選進 plan 時,它的數值是學來的:第一次用,做完照量到的值改回成員檔,標籤從 `#learned` 改成 `#made`。
 - plan 用到的每個成員都要有「定義」一節;沒有的在這一步補(members.md)。
 - 談完把 `plan.json`、`content.json` 存在 `.vorge/<片名>/`(`.vorge/` 不存在時先建,放一個內容是 `*` 的 `.gitignore`),並照 records.md 建紀錄。
 - **不出預覽給使用者看、不等他點頭**:談完直接做成成品。`tools/preview/` 只給做片的一方自己檢查順序與長度。

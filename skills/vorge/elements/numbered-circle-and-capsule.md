@@ -13,5 +13,5 @@
 - **做法**:畫成一個 SVG 群組,狀態用屬性切換。樣板 `svg/capsule-states.svg`。
 - **檢查**:每個狀態各抽一格;最長的那一項展開時量外框的左右邊都在區域內。
 - **弱點**:項目的字超過 30 個字就很難一行放下。
-- **成色**:做過 3 支。來源之一:一支分五段、9 分多鐘的功能說明片第 3 版(2026-12-11,逐格看過;使用者:「我覺得都不錯」)。
+- **成色**:做過 3 支。其中一支:一支分五段、9 分多鐘的功能說明片第 3 版(2026-12-11,逐格看過;使用者:「我覺得都不錯」)。
 - **用它的**:`corner-circles-with-preview-and-recap`、`items-per-section-with-section-recap`、`product-footage-with-corner-progress`;動作見 `fly-to-center-tick-and-return`、`corner-dots-fly-out-into-recap-list`。
