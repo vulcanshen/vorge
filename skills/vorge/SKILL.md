@@ -29,7 +29,7 @@ argument-hint: [想做的影片]
 | [components.md](components.md) | 要查不是呈現方式的做法與檢查放在哪的時候 |
 | `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器與終端機、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它)、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆別人的片 |
 
-**Vorge 自己的資料夾是 `${CLAUDE_PLUGIN_ROOT}`。** 檔案裡寫的 `<vorge>` 指的就是這個路徑。做法清單在 `${CLAUDE_PLUGIN_ROOT}/skills/vorge/playbooks/`。成員檔與型錄裡寫的「案例 N」是 Vorge 開發時的紀錄編號,那些紀錄不隨 plugin 發出。
+**Vorge 自己的資料夾是 `${CLAUDE_PLUGIN_ROOT}`。** 檔案裡寫的 `<vorge>` 指的就是這個路徑。做法清單在 `${CLAUDE_PLUGIN_ROOT}/skills/vorge/playbooks/`。
 
 ## 走哪條路
 
