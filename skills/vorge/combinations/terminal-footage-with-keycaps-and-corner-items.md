@@ -15,7 +15,7 @@
   4. 一項做完打勾的那段動作期間,不按鍵、不推近。
   5. 每個鍵排在旁白講到它的那個詞上(`narration-first-picture-waits`);錄完量每個鍵實際的時間,對回時間表。
 - **參數**:theme 給顏色、字型、鍵帽與膠囊的大小;plan 給用不用鍵帽條(旁白會講出按哪個鍵時可換 `no-key-marks-narration-says-it`);content 給項目、每句旁白、每個鍵、每個要框的地方。
-- **做法**:機器是 `tools/tui-film/`(劇本格式見它的 CUES.md)。做法清單 `docs/playbooks/04-tui-tool-intro-film.md` 第 5、6 節。
+- **做法**:機器是 `tools/tui-film/`(劇本格式見它的 CUES.md)。做法清單 `playbooks/04-tui-tool-intro-film.md` 第 5、6 節。
 - **檢查**:`tools/tui-film/post.py check`(縮小看字)、`stepcheck.py`(一項結束那一下逐格)。
 - **弱點**:第 2、3 條的像素值在機器與樣子檔裡,還沒搬進這個檔。產品改了介面要整段重錄。
 - **成色**:做過 1 支(改了 14 版,使用者定稿)。這個檔是 2026-12-12 把那支片用的零件寫成一個 combination,條文出自做法清單與機器,沒有另外重量。

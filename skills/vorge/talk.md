@@ -1,6 +1,6 @@
 # 怎麼跟使用者說話
 
-完整的範例對話在 `<vorge>/docs/02-vorge-conversation.md`。沒把握某一步該怎麼講時去讀它。
+完整的範例對話在 `<vorge>/skills/vorge/talk-example.md`。沒把握某一步該怎麼講時去讀它。
 
 ## 1. 規矩
 
