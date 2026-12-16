@@ -1,0 +1,89 @@
+{
+ "name": "dark-navy-yellow-sky-blue",
+ "note": "學來的,沒做過。深藍黑的底、黃與淺藍兩個強調色、珊瑚紅表示錯、薄荷綠表示對;平面、原地淡入、不彈。neutral 有而學來的值沒有的鍵是推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#121f2a",
+  "ink": "#eef5fd",
+  "title": "#eef5fd",
+  "dim": "#90a4b1",
+  "accent": "#ffd132",
+  "accent_on_dark": "#75c1ff",
+  "warn": "#e08474",
+  "bar": "#192a3b",
+  "bar_dots": "#3b6182",
+  "card": "#192a3b",
+  "border": "#2a3c4f",
+  "before_bg": "#192a3b",
+  "before_text": "#90a4b1",
+  "now_bg": "#ffd132",
+  "now_text": "#121f2a",
+  "idle_bg": "#192a3b",
+  "idle_border": "#3b6182",
+  "active_bg": "#192a3b",
+  "active_border": "#ffd132",
+  "done_bg": "#192a3b",
+  "done_border": "#87ccb3"
+ },
+ "fonts": ["PingFang TC", "Noto Sans CJK TC", "sans-serif"],
+ "mono": ["SF Mono", "Menlo", "monospace"],
+ "sizes": { "subtitle": 52, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 87 },
+ "line": { "box_width": 3, "box_radius": 8 },
+ "extra": {
+  "mood": ["冷靜", "清楚", "資訊圖"],
+  "pace": "慢",
+  "suits": "長的圖解說明、數字多的解說板",
+  "composition": "標題與內容靠左對齊在同一條線;內容放在比底亮一階的卡上;一張板一到三張卡",
+  "texture": "平塗,沒有漸層、沒有紋理、沒有陰影",
+  "palette": { "primary": ["#121f2a", "#192a3b"], "accent": ["#ffd132", "#75c1ff"], "good": "#87ccb3", "bad": "#e08474", "muted": "#90a4b1" },
+  "palette_ranges": {
+   "bg": ["#101e28", "#16202a"],
+   "card": ["#192a3b", "#1a2a3a"],
+   "yellow": ["#ffd132", "#ffd337"],
+   "light_blue": ["#6db2f0", "#78c5ff"],
+   "coral": ["#e08474", "#ff957d"],
+   "mint": ["#87ccb3", "#9ae6c3"],
+   "grey_text": ["#7e919e", "#90a4b1"]
+  },
+  "chart_palette": ["#ffd132", "#75c1ff", "#87ccb3", "#e08474", "#617486", "#c78954"],
+  "typography": {
+   "heading": { "weight": 700, "colour": "#eef5fd", "align": "left" },
+   "label": { "colour": "#90a4b1", "note": "標題上方的小類別標籤與出處" },
+   "subheading": { "colour": "#75c1ff" },
+   "subtitle": { "weight": 700, "colour": "#eef5fd", "box": false, "height_ratio": [0.044, 0.053], "y_ratio": [0.86, 0.92], "key_terms": ["#75c1ff", "#ffd132"], "conclusion_line": "#ffd132" }
+  },
+  "selected": {
+   "frame": { "colour": "#ffd132", "width_px_1080": [2, 6] },
+   "top_bar": { "colour": "#78c5ff", "height_px_1080": 8, "with_thin_frame": true }
+  },
+  "motion": {
+   "style": "原地淡入,不位移、不彈",
+   "entrance": { "what": "原地淡入", "frames": [6, 12], "important_frames": [15, 22] },
+   "entrance_alt": { "what": "整支片都 1 格出現", "frames": 1 },
+   "board_change": { "clear_frames": 1, "empty_frames": [6, 9], "title_fade_frames": [6, 10] }
+  },
+  "rules": [
+   "寫字的顏色對底至少 4.5:1",
+   "同一張板上黃色只給一樣東西(整行黃的字幕不算)",
+   "好壞同時要有形狀(勾、叉),不只靠紅綠",
+   "東西不位移、不彈"
+  ],
+  "derived_keys": {
+   "title": "推的(用白字的值)",
+   "bar": "推的(用卡的顏色)",
+   "bar_dots": "學來的壓暗方塊色,拿來當次要點",
+   "border": "推的(卡邊是極淡的細線,沒有取到色碼)",
+   "before_bg": "推的", "before_text": "推的(用灰字)",
+   "now_bg": "推的(用黃)", "now_text": "推的(用底色)",
+   "idle_bg": "推的", "idle_border": "學來的壓暗方塊色",
+   "active_bg": "推的", "active_border": "學來的選中黃框",
+   "done_bg": "推的", "done_border": "學來的薄荷綠",
+   "fonts": "沿用 neutral;學來的只有「無襯線粗體」",
+   "mono": "沿用 neutral",
+   "sizes.subtitle": "從 720 高的字高換算的,估的", "sizes 其餘": "沿用 neutral",
+   "layout.edge": "學來的左邊距(720 高的 58 px 換算)", "layout 其餘": "沿用 neutral",
+   "line.box_width": "學來的黃框線寬,取範圍中間", "line.box_radius": "推的(只知道是小圓角)",
+   "chart_palette": "前四個學來的,灰藍與橘是各 1 支看到的"
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "name": "warm-offwhite-serif-gold-underline",
+ "note": "學來的,沒做過。暖米白的底、深藍黑的字、襯線標題加金色短底線、每個顏色一個意思的分類色。neutral 有而學來的值沒有的鍵是推的,列在 extra.derived_keys。",
+ "colors": {
+  "bg": "#f8f2ed",
+  "ink": "#182030",
+  "title": "#182030",
+  "dim": "#6b7280",
+  "accent": "#c9952f",
+  "accent_on_dark": "#f8d26b",
+  "warn": "#d04426",
+  "bar": "#ffffff",
+  "bar_dots": "#d8d2cc",
+  "card": "#ffffff",
+  "border": "#e6dfd8",
+  "before_bg": "#ece6e0",
+  "before_text": "#6b7280",
+  "now_bg": "#c9952f",
+  "now_text": "#182030",
+  "idle_bg": "#ffffff",
+  "idle_border": "#e6dfd8",
+  "active_bg": "#ffffff",
+  "active_border": "#c9952f",
+  "done_bg": "#ffffff",
+  "done_border": "#228058"
+ },
+ "fonts": ["Noto Serif CJK TC", "Songti TC", "serif"],
+ "mono": ["SF Mono", "Menlo", "monospace"],
+ "sizes": { "subtitle": 48, "title": 96, "section_name": 80, "item": 36, "capsule": 26, "small": 24 },
+ "layout": { "window_bar_height": 56, "subtitle_area_height": 128, "edge": 48 },
+ "line": { "box_width": 4, "box_radius": 10 },
+ "extra": {
+  "mood": ["溫暖", "像書", "沉穩"],
+  "pace": "從容",
+  "suits": "講道理、講來龍去脈的長片",
+  "composition": "標題在左上,下面一條金色短底線;內容放在白卡上,卡左緣一條分類色條",
+  "texture": "平塗米白,白卡很淡的陰影,沒有漸層",
+  "palette": { "primary": ["#f8f2ed", "#182030"], "accent": ["#c9952f", "#b4780c"], "muted": "#6b7280" },
+  "colour_meaning": {
+   "gold": { "hex": "#c9952f", "means": "標題底線、序號、正在講的那一項的框與連線" },
+   "deep_gold": { "hex": "#b4780c", "means": "大數字" },
+   "green": { "hex": "#228058", "means": "正面、做到、打勾" },
+   "red": { "hex": "#d04426", "text_hex": "#9c180c", "means": "問題、叉、刪除線" },
+   "blue": { "hex": "#176aab", "means": "日期、出處、專有名詞" },
+   "light_blue": { "hex": "#84ccf0", "means": "講完的那一項的左色條" },
+   "highlight": { "hex": "#f3d77e", "means": "重點那一句字幕的底" }
+  },
+  "palette_ranges": {
+   "bg": ["#f8f2ed", "#faf4ee"],
+   "gold": ["#c9952f", "#d49c38"],
+   "deep_gold": ["#b4780c", "#bc7e1b"],
+   "green": ["#228058", "#248454"],
+   "blue": ["#176aab", "#186c9c"],
+   "highlight": ["#f3d77e", "#f8d26b"]
+  },
+  "chart_palette": ["#c9952f", "#176aab", "#228058", "#d04426", "#84ccf0"],
+  "typography": {
+   "heading": { "font": "serif", "weight": 700, "underline": { "colour": "#c9952f", "short": true, "fades_with_title": true } },
+   "body": { "font": ["PingFang TC", "Noto Sans CJK TC", "sans-serif"] },
+   "subtitle": { "font": "sans-serif", "weight": 700, "colour": "#182030", "box": false, "y_ratio": [0.85, 0.92], "key_terms": ["#176aab", "#228058"], "conclusion_line_bg": "#f3d77e" }
+  },
+  "card": { "bg": ["#ffffff", "#f8f8f8"], "shadow": "很淡", "left_bar_px_1080": [6, 9] },
+  "motion": {
+   "style": "淡入加往上浮,減速停,不彈",
+   "entrance": { "what": "淡入加上移", "translate_y_px_1080": [8, 22], "frames": [7, 18] },
+   "board_change": { "clear_frames": 1, "empty_frames": [3, 5] }
+  },
+  "variants": [
+   { "bg": "#eef5ec", "accent": "#b46f01" },
+   { "bg": "#f5f7fb", "card": "#ffffff", "accents": ["#bc7300", "#146abb", "#d94a34", "#168356"], "card_rise_px_1080": [12, 18] },
+   { "bg": "#f1f6ee", "ink": "#0c1c14", "accents": ["#3a7a10", "#b06a00"], "entrance": "1 格出現" }
+  ],
+  "rules": [
+   "寫字的顏色對底至少 4.5:1;金、淡藍只當底線、框、色條",
+   "每個顏色只有一個意思,整支片不換",
+   "每張板的標題都帶金色短底線"
+  ],
+  "derived_keys": {
+   "dim": "推的(灰字沒有取到色碼)",
+   "accent_on_dark": "學來的字幕淺黃底,拿來當深色上的強調",
+   "bar": "推的(用卡色)", "bar_dots": "推的", "border": "推的(卡沒有明顯的框線)",
+   "before_bg": "推的", "before_text": "推的",
+   "now_bg": "推的(用金)", "now_text": "推的",
+   "idle_bg": "推的", "idle_border": "推的",
+   "active_bg": "推的", "active_border": "學來的正在講的金框",
+   "done_bg": "推的", "done_border": "學來的綠",
+   "fonts": "推的;學來的只有「標題是襯線粗體」,沒有字型名;內文字型在 extra.typography.body,沿用 neutral", "mono": "沿用 neutral",
+   "sizes": "沿用 neutral;subtitle 是推的", "layout": "沿用 neutral",
+   "line.box_width": "推的", "line.box_radius": "推的(只知道是圓角)",
+   "variants": "學來的色碼;骨架是否相同只核對了底與強調色"
+  }
+ }
+}
