@@ -71,7 +71,7 @@ for r in pick:
     for i, f in enumerate(frames):
         tf = tmp / f"{r[0]}_{i:02d}.jpg"
         label = ""
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(f, 0) / fps:.3f}", "-i", v, "-frames:v", "1", "-vf",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(f - 0.5, 0) / fps:.4f}", "-i", v,  # half a frame early: f/fps rounded up lands on frame f+1 "-frames:v", "1", "-vf",
                         f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale={TW}:{TH}:force_original_aspect_ratio=decrease,pad={TW}+4:{TH}+4:(ow-iw)/2:(oh-ih)/2:0x444444", "-q:v", "3", str(tf)], check=True)
         tiles.append(str(tf))
     rf = tmp / f"row_{r[0]}.jpg"
