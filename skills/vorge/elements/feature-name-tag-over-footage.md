@@ -22,3 +22,9 @@
 - **弱點**:位置固定,介面的那一角有東西時會蓋到(有 1 支改成跟著空處換位置)。
 - **成色**:學過,Vorge 沒做過。數值量自 6 支(2026-12-23)。
 - **搭**:`elements/fast-forward-pill`、`elements/current-chapter-pill-top-left`、`combinations/same-route-for-every-feature`
+
+## 試做過一次(2026-12-23,使用者還沒看)
+
+一支沒有旁白的桌面程式展示片(72 秒)第 1 版用的數值。使用者還沒看,不算驗過;程式寫在那支片的資料夾,這裡還沒有。
+
+- 標籤淡入 8 格。

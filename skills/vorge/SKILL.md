@@ -27,7 +27,7 @@ argument-hint: [想做的影片]
 | [handoff.md](handoff.md) | 別的 skill 給了一個 `handoff.json` 的路徑,或片子的資料夾裡有一個的時候(舊的交接方式,還在用) |
 | [records.md](records.md) | 要讀或寫 `.vorge/` 的紀錄的時候 |
 | [components.md](components.md) | 要查不是呈現方式的做法與檢查放在哪的時候 |
-| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器與終端機、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它;只改聲音時新句子塞不塞得進也是它)、[finish](tools/finish/README.md) 整支加速、排配樂、逐句出聲檢查、`timing/step.sh` 記下每一步花多久、[bench](tools/bench/README.md) 固定的測試片,量這台機器上每一步多快、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆一支片 |
+| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器、終端機與桌面程式、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它;只改聲音時新句子塞不塞得進也是它)、[finish](tools/finish/README.md) 整支加速、排配樂、逐句出聲檢查、`timing/step.sh` 記下每一步花多久、[bench](tools/bench/README.md) 固定的測試片,量這台機器上每一步多快、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆一支片 |
 
 **Vorge 自己的資料夾是 `${CLAUDE_PLUGIN_ROOT}`。** 檔案裡寫的 `<vorge>` 指的就是這個路徑。做法清單在 `${CLAUDE_PLUGIN_ROOT}/skills/vorge/playbooks/`。
 

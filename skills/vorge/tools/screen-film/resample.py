@@ -60,12 +60,17 @@ for i, (p, lg) in enumerate(zip(parts, logs)):
     for m in lg["marks"]:
         if p["from"] <= m["t"] / 1000 <= p["to"]:
             marks.append({"name": m["name"], "frame": at(i, m["t"] / 1000), **({"box": m["box"]} if "box" in m else {})})
+# 格子可以是 jpg 或 png(桌面程式由 app 自己截圖時多半是 png),但同一支要同一種:ffmpeg 一次只吃一種副檔名
+ext = {s.suffix.lower() for s in frames}
+if len(ext) > 1:
+    sys.exit(f"錄影的格副檔名不只一種:{sorted(ext)};先轉成同一種")
+ext = ext.pop()
 with tempfile.TemporaryDirectory() as d:
     for j, src in enumerate(frames):
-        os.symlink(src, f"{d}/f_{j:05d}.jpg")
+        os.symlink(src, f"{d}/f_{j:05d}{ext}")
     out.parent.mkdir(parents=True, exist_ok=True)
     # 寬高要是偶數;其他不動
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{d}/f_%05d.jpg", "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2",
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{d}/f_%05d{ext}", "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2",
                         "-c:v", "libx264", "-crf", str(spec.get("crf", 16)), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
                        capture_output=True, text=True)
     if r.returncode:
