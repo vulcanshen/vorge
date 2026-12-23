@@ -59,7 +59,8 @@ function VorgeOverlay(DATA) {
       $(d.id + "-cur").style.transform = "translate(" + p[0] + "px," + p[1] + "px) scale(" + ((1.15 / z) * (1 - 0.22 * press)).toFixed(4) + ")";
       for (const [id, a, b, s, sb] of d.ol) {
         const el = $(id);
-        if (s) $(id + "s").style.opacity = clamp((F - a) / 8) * clamp((sb - F) / 8);
+        // 舊格式一項只有 4 個值(沒有調暗結束的格),當作調暗跟框一起在 b 結束;不補的話透明度變成 NaN,調暗整個不見
+        if (s) $(id + "s").style.opacity = clamp((F - a) / 8) * clamp(((sb === undefined ? b : sb) - F) / 8);
         if (F < a || F > b) { el.style.opacity = 0; continue; }
         el.style.opacity = clamp((b - F) / 6);
         el.firstChild.style.strokeDashoffset = 1 - ease(clamp((F - a) / 16));
