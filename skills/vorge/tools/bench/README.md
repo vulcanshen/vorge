@@ -3,7 +3,7 @@
 一支約 1 分鐘的固定測試片:段名卡、瀏覽器錄影(推近、框、調暗)、終端機、機制動畫、回顧卡,8 句旁白。從錄影到成品整條跑一次,記下每一步的秒數,存一筆紀錄,跟同一台機器上一次比。估做一支片要多久、改了工具之後有沒有變快,都拿它當標準。
 
 ```
-python3 -I bench.py --narration <旁白資料夾> --whisper-python <有 whisper 的 python> [--formula <formula.json>] [--scenes]
+python3 -I bench.py --narration <旁白資料夾> --whisper-python <有 whisper 的 python> [--formula <formula.json>] [--scenes] [--dictate]
 ```
 
 | 檔 | 做什麼 |
@@ -16,7 +16,7 @@ python3 -I bench.py --narration <旁白資料夾> --whisper-python <有 whisper 
 | `content.json` | 每一場是哪一種畫面、框要對哪個詞 |
 | `mech.json` | 機制動畫的規格(給 `../mechanism`) |
 | `film.py` | 把各段排成一支片:寫 hyperframes 的頁面、voice-plan、章節、字幕、每場起訖 |
-| `dictate.py` | 整片聽寫(收工清單第 9 項),bench 用它量這一步 |
+| `dictate.py` | 整片聽寫:預設不做,加 `--dictate` 才量這一步 |
 
 ## 旁白
 
@@ -24,7 +24,7 @@ python3 -I bench.py --narration <旁白資料夾> --whisper-python <有 whisper 
 
 ## 量什麼、不量什麼
 
-- **量**:量逐字時間、錄瀏覽器、錄終端機、排時間表、錄影取格、組頁面、算畫面、混旁白、整支加速、排配樂、逐句出聲檢查、整片聽寫;加 `--scenes` 時再一場一場算畫面。
+- **量**:量逐字時間、錄瀏覽器、錄終端機、排時間表、錄影取格、組頁面、算畫面、混旁白、整支加速、排配樂、逐句出聲檢查;加 `--scenes` 時再一場一場算畫面,加 `--dictate` 時再量整片聽寫。
 - **不量**:代理想事情、跟使用者來回;旁白合成(只讀紀錄)。
 - 每一步的起訖寫在 `<work>/timing.tsv`(跟 `../timing/step.sh` 同格式),輸出在 `<work>/logs/`。
 - 整次的紀錄加一行到 `~/.vorge/bench/runs.jsonl`:日期、機器(晶片、核心數、記憶體、系統版本)、Vorge 版本、配方與版本、加速倍數、片長、每一步秒數、一場一場算的秒數。

@@ -1,14 +1,15 @@
 """測試片:從錄影到成品整條跑一次,記下每一步花多久,存一筆紀錄,跟這台機器上一次比。
 
 usage: python3 -I bench.py --narration <旁白資料夾> --whisper-python <python>
-                           [--formula <formula.json>] [--speed 1.25] [--scenes] [--work <資料夾>] [--note <備註>]
+                           [--formula <formula.json>] [--speed 1.25] [--scenes] [--dictate] [--work <資料夾>] [--note <備註>]
 
   --narration       旁白合成工具念好的測試旁白:工作目錄(裡面有 final/ 與 takes/timing.tsv)或 final/ 本身。
                     稿子是這個資料夾的 narration.json。旁白合成的時間不在這裡量,從 takes/timing.tsv 讀。
-  --whisper-python  有 whisper、pypinyin、soundfile 的 python(量逐字時間、整片聽寫用)。
+  --whisper-python  有 whisper、pypinyin、soundfile 的 python(量逐字時間用,加 --dictate 時也拿來整片聽寫)。
   --formula         用這份配方的 theme.json(顏色、字型、配方的配樂);不給就用 themes/neutral.json、配樂用合成的一段。
   --speed           整支加速的倍數(plan 的 delivery_speed)。
   --scenes          另外一場一場算畫面(hyperframes render --start/--end),量分場算的速度。
+  --dictate         另外量整片聽寫(預設不做這一步,收工清單第 9 項用逐句出聲檢查)。
   --work            放中間檔的資料夾;不給就開一個暫存資料夾,跑完留著(印出位置)。
 
 每一步的紀錄:<work>/timing.tsv(跟 ../timing/step.sh 同格式)、<work>/logs/<步驟>.log。
@@ -57,6 +58,7 @@ p.add_argument("--whisper-python", required=True)
 p.add_argument("--formula")
 p.add_argument("--speed", type=float, default=1.25)
 p.add_argument("--scenes", action="store_true")
+p.add_argument("--dictate", action="store_true")
 p.add_argument("--work")
 p.add_argument("--note", default="")
 a = p.parse_args()
@@ -160,7 +162,8 @@ step("music", [NUMPY_PY, "-I", "-B", TOOLS / "finish/music.py", work / "sped.mp4
                "--music", music, "--theme", theme_p, "--speed", a.speed])
 step("lines", [NUMPY_PY, "-I", "-B", TOOLS / "finish/lines.py", work / "film.mp4", "--voice", work / "mix-work/voice.wav",
                "--plan", work / "voice-plan.json", "--speed", a.speed])
-step("dictate", [a.whisper_python, "-I", "-B", HERE / "dictate.py", work / "film.mp4", narr / "narration.json"])
+if a.dictate:
+    step("dictate", [a.whisper_python, "-I", "-B", HERE / "dictate.py", work / "film.mp4", narr / "narration.json"])
 per_scene = {}
 if a.scenes and not failed:
     t0 = time.monotonic()
