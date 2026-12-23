@@ -12,7 +12,9 @@
 成品的大小 ÷ 旁白的大小,整片取中位數當「成品把旁白放大了幾倍」。每一句看三件事:
   1. 有聲音:這一句出聲的時間點裡,成品比「旁白 × 那個倍數」小 6 dB 以上的不能超過 10%(切掉、漏混的會整段掉下去)。
   2. 對得上:成品跟旁白的大小起伏,錯開最多 1 格(0.05 秒);相關係數至少 0.8。
-  3. 長度:這一句在旁白那一軌出聲的長度,跟那一句的 wav 加速後的長度差不超過 0.15 秒。
+  3. 長度:這一句在旁白那一軌出聲的長度,跟那一句的 wav 加速後自己出聲的長度差不超過 0.15 秒。兩邊用同一個量法:
+     比「這一句自己的峰值」低 30 dB 以內算出聲(跟旁白修靜音的門檻一樣以每一句為準)。不拿 wav 的檔案長度比:
+     修靜音會刻意留頭尾的空白和低 30～34 dB 的尾音;用整條旁白的門檻,比較小聲的句子尾音會被算成沒出聲。
 抓不到的:念錯字、念法不對(要聽寫)。旁白那一軌本身錯了也抓不到(它就是拿來比的標準)。
 有一句沒過,結束碼是 1。要 ffmpeg 與 numpy(Vorge 的環境是 ~/.vorge/venv/bin/python)。
 """
@@ -55,6 +57,12 @@ def wav_len(path):
                                 capture_output=True, text=True).stdout)
 
 
+def voiced(r):
+    """比這一段自己最大聲低 30 dB 以內的第一格到最後一格,幾秒。"""
+    i = np.nonzero(r > max(r.max() * 10 ** (-30 / 20), 1e-4))[0] if len(r) else []
+    return (i[-1] - i[0] + 1) * WIN if len(i) else 0.0
+
+
 film = rms(pcm(A.film))
 voice = rms(pcm(A.voice, f"atempo={k:g}" if k != 1 else ""))
 n = min(len(film), len(voice))
@@ -91,9 +99,10 @@ for at, wav in plan:
         msg.append(f"錯開 {lag * WIN * 1000:+.0f} 毫秒")
     if corr < MIN_CORR:
         msg.append(f"起伏對不上(相關 {corr:.2f})")
-    span = (mine[-1] - mine[0] + 1) * WIN
-    if span < want - LEN_TOL - 2 * WIN or span > want + LEN_TOL + 2 * WIN:
-        msg.append(f"出聲 {span:.2f} 秒,那一句加速後 {want:.2f} 秒")
+    span = voiced(voice[a:b])
+    own = voiced(rms(pcm(wav, f"atempo={k:g}" if k != 1 else "")))
+    if abs(span - own) > LEN_TOL + 2 * WIN:
+        msg.append(f"出聲 {span:.2f} 秒,那一句加速後自己出聲 {own:.2f} 秒")
     mark = "✗" if msg else "✓"
     bad += bool(msg)
     print(f"  {mark} {name:14} {at / k:7.2f} 秒 長 {want:5.2f} 秒 小掉的 {share:4.0%} 錯開 {lag * WIN * 1000:+4.0f} 毫秒 相關 {corr:.2f}"
