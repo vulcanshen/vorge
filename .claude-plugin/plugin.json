@@ -1,6 +1,6 @@
 {
   "name": "vorge",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "The Vorge harness: type /vorge in your product repo; it reads the product, talks through what film you want, offers a few ways to make it, shows a rough preview, then makes it",
   "author": { "name": "vulcanshen" },
   "license": "GPL-3.0"
