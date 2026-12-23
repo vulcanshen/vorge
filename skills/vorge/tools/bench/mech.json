@@ -1,0 +1,18 @@
+{
+ "grid": [3, 3],
+ "nodes": [
+  { "id": "page", "label": "設定頁", "at": [0, 1], "holds": ["n"] },
+  { "id": "db", "label": "資料庫", "at": [1, 1] },
+  { "id": "a", "label": "機器 A", "at": [2, 0] },
+  { "id": "b", "label": "機器 B", "at": [2, 1] },
+  { "id": "c", "label": "機器 C", "at": [2, 2] }
+ ],
+ "chips": [ { "id": "n", "label": "名稱 正式環境", "tone": "accent" } ],
+ "links": [ ["page", "db"], ["db", "a"], ["db", "b"], ["db", "c"] ],
+ "steps": [
+  { "shot": "m1", "word": "按下儲存", "do": "point", "node": "page" },
+  { "shot": "m1", "word": "寫進資料庫", "do": "move", "chip": "n", "from": "page", "to": "db" },
+  { "shot": "m2", "word": "每一台機器", "do": "copy", "chip": "n", "from": "db", "to": ["a", "b", "c"] },
+  { "shot": "m2", "word": "全部生效", "do": "point", "node": ["a", "b", "c"] }
+ ]
+}

@@ -100,8 +100,11 @@ bed = WORK / "music.wav"
 chain = (f"volume={gain:.2f}dB,afade=t=in:st=0:d={fade_in:.3f},afade=t=out:st={max(dur - fade_out, 0):.3f}:d={fade_out:.3f}")
 duck = (f"sidechaincompress=threshold={DUCK['threshold']}:ratio={DUCK['ratio']}:attack={DUCK['attack_ms']}"
         f":release={DUCK['release_ms']}")
-run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-i", key, "-filter_complex", f"[0:a]{chain}[m];[m][1:a]{duck}[d]",
-     "-map", "[d]", bed])
+# sidechaincompress 在輸入結束時會少吐最後幾塊,長度每次跑都不一樣(2026-12-23 同一個指令連跑 6 次:50.77～51.00 秒,
+# 成品 51.00 秒):兩條輸入都補長 1 秒再壓,壓完剪成成品的長度。
+pad = f"apad=whole_dur={dur + 1:.3f}"
+run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-i", key, "-filter_complex",
+     f"[0:a]{chain},{pad}[m];[1:a]{pad}[k];[m][k]{duck},atrim=0:{dur:.3f}[d]", "-map", "[d]", bed])
 
 # 4. 跟片子原本的聲音(旁白加提示音)相加,再兩段式調響度(多壓 0.2 dB:壓成 AAC 後真實峰值會多一點)。
 mix, loud = WORK / "mix.wav", WORK / "loud.wav"
