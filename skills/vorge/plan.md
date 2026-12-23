@@ -8,7 +8,24 @@ Vorge 對外只做兩件事:**產出 plan**(跟使用者或配方談出來)、**
 
 三份分開,是為了同一份 plan 換一份 content 就是下一支片,換一份 theme 就是另一個配方的片。
 
-**theme 的鍵**:`themes/neutral.json` 裡的鍵一個都不能少。配方可以多加自己的鍵,Vorge 不認得的不讀、也不會弄掉。正式多收一組 `audio`(聲音的用料:每句旁白拉到多大聲、配樂的調與速度與音色、比旁白低多少、每種畫面動作配哪種提示音);這一組的細部鍵名等配樂的機器改成讀 theme 時定,在那之前照配方自己的寫法。錄影的頁面大小、放大倍率不是用料,放配方自己的鍵或備忘,Vorge 不從 theme 讀它。
+**theme 的鍵**:`themes/neutral.json` 裡的鍵一個都不能少。配方可以多加自己的鍵,Vorge 不認得的不讀、也不會弄掉。錄影的頁面大小、放大倍率不是用料,放配方自己的鍵或備忘,Vorge 不從 theme 讀它。
+
+**聲音的用料 `audio`**(2026-12-23 定):沒寫的鍵、或整組沒寫,都用 `neutral.json` 的值。時間都講原速,有 `delivery_speed` 時由工具換算。
+
+| 鍵 | 意思 | 預設 | 誰讀 |
+|---|---|---|---|
+| `narration.line_mean_db` | 每句旁白調到的平均音量(dB) | −21 | `screen-film/mix.py` 的 `--voice-db` |
+| `narration.line_gain_limit_db` | 為了調到那個音量,一句最多加減多少 | 8 | `mix.py`(寫死 8) |
+| `cues.below_narration_db` | 提示音比旁白低多少(dB),在原速那一版混 | 11.4 | `mix.py` 的 `--music-db`(給的是提示音軌時) |
+| `music.recording` | 配樂錄音的路徑,相對於配方資料夾。有它就不合成配樂 | 不給 | `finish/music.py` 的 `--music` |
+| `music.bpm` | **成品裡聽到的**拍子(有 `delivery_speed` 也一樣) | 不給 | 合成配樂的程式;用錄音時只是說明 |
+| `music.below_narration_db` | 配樂整軌比旁白整軌低多少,也是驗收下限:每段旁白期間,配樂至少比旁白低這麼多 | 15 | `finish/music.py` |
+| `music.duck.threshold`、`ratio`、`attack_ms`、`release_ms` | 旁白出聲時壓低配樂的壓縮參數;觸發只用旁白那一軌,不含提示音 | 0.03、5、40、700 | `finish/music.py` |
+| `music.intro_only_seconds` | 片頭只有配樂的秒數(第一句旁白從這裡開始) | 0 | 排時間表的人 |
+| `music.fade_in_seconds` | 配樂從第 0 格淡入的秒數 | 0.6 | `finish/music.py` |
+| `music.fade_out_frames` | 配樂在最後幾格跟畫面一起淡出 | 45 | `finish/music.py` |
+
+配方可以在 `audio` 底下多放給人看的鍵(這份錄音照什麼曲子、調、和弦、編法、音色做的,使用者否決過的聲音,提示音的描述),Vorge 不讀。預設值來自一支使用者接受的片(加速 1.25 倍、配樂是真樂器的錄音)。
 
 ## plan.json
 
@@ -39,7 +56,7 @@ Vorge 對外只做兩件事:**產出 plan**(跟使用者或配方談出來)、**
 - `combination`、`transitions`、`timing`、`sound`、`subtitles` 的值都是成員檔的檔名。**plan 裡不出現機器的名字、不出現顏色與字級、不出現這支片的字。**
 - `each`:這個位置照 content 的那一個清單重複;`when`:條件不成立就跳過。
 - 配方要覆寫某個成員的參數(只限那個成員檔「參數」一節列出來的),寫在 beat 上的 `"with": { … }`。
-- **`delivery_speed`(plan 頂層,可不寫,預設 1)**:成品整支的播放速度,例如 `1.25`。寫了它,**交出去的只有加速後那一份**。plan 的 `limits`、每秒幾個字、成員檔裡的秒數都仍然講原速;做法與哪一項在哪一份量,見 build.md「5b. 整支加速」。跟「快轉」是兩回事:快轉是片中某一段錄影比旁白快,整支加速是最後一步、聲音也一起。
+- **`delivery_speed`(plan 頂層,可不寫,預設 1)**:成品整支的播放速度,例如 `1.25`。寫了它,**交出去的只有加速後那一份**。plan 的 `limits`、每秒幾個字、成員檔裡的秒數都仍然講原速;做法與哪一項在哪一份量,見 build.md「5b. 整支加速」。跟「快轉」是兩回事:快轉是片中某一段錄影比旁白快,整支加速是最後一步、聲音也一起。**配樂例外**:配樂在加速之後才排上去,聲音不經過任何變速(用料的 `bpm` 就是成品裡聽到的拍子)。
 - `by_shape`:同一個位置,畫面的形狀不同時換哪個 combination。**每個 shot 是哪種形狀由做片的一方定**(寫 content 的 shots 時定:有 `panes` 就是 `two-panes`,`shape` 寫 `diagram` 就是流程圖,其餘用預設),不問使用者,配方的 plan 也不用每個 shot 寫死。
 - `formula`:這份 plan 屬於哪一份配方(下面「配方」一節)。Vorge 開工前讀配方的 `spec`(哪些事已經定了、界線)與 `rules`,錄影前讀 `memo`。配方的檔 Vorge 不改。**舊寫法**(2026-12-13 以前):plan 上直接寫 `"brand": { "name", "spec", "rules", "recording_notes" }`,四個都是絕對路徑;還讀得到,意思一樣,新的不要這樣寫。
 - **用誰的聲音不寫在 plan。** plan 的 `sound.narration` 只寫預設的做法;這支片實際用誰的聲音、他的同意,寫在 content 的 `narration`(每支片問,上一支的同意不延伸)。
