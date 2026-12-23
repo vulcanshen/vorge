@@ -100,7 +100,9 @@ for at, wav in plan:
     if corr < MIN_CORR:
         msg.append(f"起伏對不上(相關 {corr:.2f})")
     span = voiced(voice[a:b])
-    own = voiced(rms(pcm(wav, f"atempo={k:g}" if k != 1 else "")))
+    # 先補 1 秒靜音再加速、再切格,跟它在整條旁白裡的情況一樣:不補的話,atempo 在檔案結尾會少送最後一小段,
+    # 不滿一格的最後一段也會被切掉;結尾若有一點過門檻的聲音,兩邊就差出中間整段安靜的尾音(遇過差 0.4 秒)。
+    own = voiced(rms(pcm(wav, "apad=pad_dur=1" + (f",atempo={k:g}" if k != 1 else ""))))
     if abs(span - own) > LEN_TOL + 2 * WIN:
         msg.append(f"出聲 {span:.2f} 秒,那一句加速後自己出聲 {own:.2f} 秒")
     mark = "✗" if msg else "✓"
