@@ -1,6 +1,6 @@
 {
  "name": "neutral",
- "note": "中性的預設。配方複製一份改值;鍵不能少。",
+ "note": "中性的預設。配方複製一份改值;鍵不能少。audio 沒寫的鍵用這裡的值,意思見 plan.md「聲音的用料」。",
  "colors": {
   "bg": "#101216",
   "ink": "#e8eaee",
@@ -50,5 +50,28 @@
  "line": {
   "box_width": 5,
   "box_radius": 10
+ },
+ "audio": {
+  "narration": {
+   "line_mean_db": -21,
+   "line_gain_limit_db": 8
+  },
+  "cues": {
+   "below_narration_db": 11.4
+  },
+  "music": {
+   "recording": null,
+   "bpm": null,
+   "below_narration_db": 15,
+   "duck": {
+    "threshold": 0.03,
+    "ratio": 5,
+    "attack_ms": 40,
+    "release_ms": 700
+   },
+   "intro_only_seconds": 0,
+   "fade_in_seconds": 0.6,
+   "fade_out_frames": 45
+  }
  }
 }
