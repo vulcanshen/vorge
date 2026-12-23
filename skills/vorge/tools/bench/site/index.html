@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<title>設定</title>
+<style>
+  body { margin: 0; font: 16px "PingFang TC", "Noto Sans CJK TC", sans-serif; color: #1f2430; background: #f4f6f9; }
+  .side { position: fixed; left: 0; top: 0; bottom: 0; width: 220px; background: #1f2430; color: #d9dee8; padding: 28px 0; }
+  .side div { padding: 12px 28px; }
+  .side .on { background: #2e3646; color: #fff; }
+  main { margin-left: 220px; padding: 36px 48px; }
+  h1 { font-size: 26px; margin: 0 0 28px; }
+  .card { background: #fff; border: 1px solid #dde2ea; border-radius: 10px; padding: 28px 32px; width: 640px; }
+  label { display: block; font-size: 14px; color: #5a6272; margin: 0 0 8px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid #c8cfda; border-radius: 6px; }
+  .row { margin-bottom: 22px; }
+  button { font: inherit; padding: 10px 22px; border: 0; border-radius: 6px; background: #3b6fd8; color: #fff; }
+  #toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #1f7a4d; color: #fff; padding: 10px 22px;
+           border-radius: 6px; display: none; }
+  table { border-collapse: collapse; margin-top: 30px; width: 640px; font-size: 14px; }
+  td { border-bottom: 1px solid #e3e7ee; padding: 9px 6px; color: #5a6272; }
+</style>
+</head>
+<body>
+<div class="side"><div>總覽</div><div>機器</div><div class="on">設定</div><div>紀錄</div></div>
+<main>
+  <h1>設定</h1>
+  <div class="card">
+    <div class="row"><label for="name">名稱</label><input id="name" value="測試環境"></div>
+    <div class="row"><label for="zone">時區</label><input id="zone" value="台北"></div>
+    <button id="save">儲存</button>
+  </div>
+  <table>
+    <tr><td>上次修改</td><td>三天前</td></tr>
+    <tr><td>同步的機器</td><td>三台</td></tr>
+    <tr><td>狀態</td><td>正常</td></tr>
+  </table>
+</main>
+<div id="toast">已儲存</div>
+<script>
+  document.getElementById("save").onclick = () => {
+    const t = document.getElementById("toast");
+    setTimeout(() => { t.style.display = "block"; }, 300);
+  };
+</script>
+</body>
+</html>

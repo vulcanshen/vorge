@@ -1,0 +1,19 @@
+{
+ "output": "take.mp4",
+ "shell": "zsh",
+ "font_size": 28,
+ "width": 1920,
+ "height": 896,
+ "framerate": 30,
+ "typing_ms": 45,
+ "hidden": [
+  "cd \"$(mktemp -d)\" && mkdir settings && printf 'name = 正式環境\\nzone = 台北\\nsync = 三台\\n' > settings/app.conf && printf 'level = info\\n' > settings/log.conf",
+  "PROMPT='%F{cyan}~/demo%f $ '",
+  "clear"
+ ],
+ "lead_in": 1.2,
+ "steps": [
+  { "key": "t1", "cmd": "ls settings", "wait": 5.0, "out_rows": 1 },
+  { "key": "t2", "cmd": "cat settings/app.conf", "wait": 6.0, "out_rows": 3 }
+ ]
+}

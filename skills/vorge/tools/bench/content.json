@@ -1,0 +1,17 @@
+{
+ "title": "測試片:改一個設定",
+ "chapters": [
+  { "name": "改設定", "shots": [
+   { "id": "c1", "kind": "card" },
+   { "id": "b1", "kind": "browser", "anchors": [ { "word": "名稱欄位", "mark": "field" } ] },
+   { "id": "b2", "kind": "browser", "anchors": [ { "word": "已儲存", "mark": "saved" } ] } ] },
+  { "name": "確認檔案", "shots": [
+   { "id": "t1", "kind": "terminal" },
+   { "id": "t2", "kind": "terminal" } ] },
+  { "name": "背後怎麼運作", "shots": [
+   { "id": "m1", "kind": "mechanism" },
+   { "id": "m2", "kind": "mechanism" } ] },
+  { "name": "回顧", "shots": [
+   { "id": "r1", "kind": "recap", "items": [ "修改名稱", "按下儲存", "確認檔案" ] } ] }
+ ]
+}
