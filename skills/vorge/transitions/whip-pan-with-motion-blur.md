@@ -20,3 +20,9 @@
 - **弱點**:用多會暈;模糊的那幾格看不到內容,不能放要讀的字。
 - **成色**:學過,Vorge 沒做過。數值量自 6 支(2026-12-23)。
 - **搭**:`transitions/slide-means-next-step`、`checks/transition-kinds-few-and-meaningful`、`screens/real-window-tilted-bleeding-off`
+
+## 試做過一次(2026-12-23,使用者還沒看)
+
+一支沒有旁白的桌面程式展示片(72 秒)第 1 版用的數值。使用者還沒看,不算驗過;程式寫在那支片的資料夾,這裡還沒有。
+
+- 10 格;位移用三次方的減速(起頭最快);動態模糊從 26 像素開始,跟著位移變小。

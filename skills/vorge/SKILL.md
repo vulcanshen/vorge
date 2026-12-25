@@ -27,7 +27,7 @@ argument-hint: [想做的影片]
 | [handoff.md](handoff.md) | 別的 skill 給了一個 `handoff.json` 的路徑,或片子的資料夾裡有一個的時候(舊的交接方式,還在用) |
 | [records.md](records.md) | 要讀或寫 `.vorge/` 的紀錄的時候 |
 | [components.md](components.md) | 要查不是呈現方式的做法與檢查放在哪的時候 |
-| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器與終端機、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它;只改聲音時新句子塞不塞得進也是它)、[finish](tools/finish/README.md) 整支加速、排配樂、逐句出聲檢查、`timing/step.sh` 記下每一步花多久、[bench](tools/bench/README.md) 固定的測試片,量這台機器上每一步多快、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆一支片 |
+| `tools/` | 場裡的機器,做的時候才用:[preview](tools/preview/README.md) 粗略預覽、[record](tools/record/README.md) 錄瀏覽器、終端機與桌面程式、[screen-film](tools/screen-film/README.md) 把錄影合成(零件)、[spoken](tools/spoken/README.md) 量旁白每個字的時間、[schedule](tools/schedule/README.md) 錄影照旁白排時間(合成聲音前的可行性檢查與出片前的乾跑都是它;只改聲音時新句子塞不塞得進也是它)、[finish](tools/finish/README.md) 整支加速、排配樂、逐句出聲檢查、[score](tools/score/README.md) 照時間表寫鋼琴配樂的音符並算成聲音、`timing/step.sh` 記下每一步花多久、[bench](tools/bench/README.md) 固定的測試片,量這台機器上每一步多快、[mechanism](tools/mechanism/README.md) 把「背後怎麼運作」演成動畫、[tui-film](tools/tui-film/README.md) 終端機工具的片從頭跑到底、[teardown](tools/teardown/README.md) 逐格拆一支片 |
 
 **Vorge 自己的資料夾是 `${CLAUDE_PLUGIN_ROOT}`。** 檔案裡寫的 `<vorge>` 指的就是這個路徑。做法清單在 `${CLAUDE_PLUGIN_ROOT}/skills/vorge/playbooks/`。
 
@@ -38,6 +38,11 @@ argument-hint: [想做的影片]
 1. **已經有 plan 與 content,而且 content 的 `status` 是 `ready`**(指令後面給了片子資料夾的路徑,或 `.vorge/<片名>/` 裡有 `plan.json` 與 `content.json`):照 [plan.md](plan.md) 驗格式,直接走 [build.md](build.md)。不重新談。plan 有 `formula` 的,先讀它指的規定。
 2. **有 plan,content 的 `status` 是 `draft`**(文字都寫好了,使用者還沒確認):**不停下來等確認,直接做成成品**,交片時把「這些文字與畫面是我替你定的」一起列給他(2026-12-12 起;見 build.md 第 1 節)。
 2b. **有 plan,content 沒有或 `status` 是 `seed`**(配方的主人帶著它的 plan 來做新片):先讀配方的 `spec`(**配方有規定的照配方,不問使用者;沒規定的才問**);只談 content 還缺的部分(talk.md 第 3 節裡「想做什麼」「開工前先講清楚的事」這兩步),plan 不動。
+2c. **帶著別處寫好的腳本來**(例如專案裡的 `script.md`、別的 session 寫好的講稿;2026-12-24 加):講什麼已經定了,不重談內容,也不改它的文字。
+   - 沒有 plan:照 talk.md 第 3 節只談「怎麼組」(款式、長相、聲音),內容照腳本。
+   - 把腳本轉成 content(格式照 [plan.md](plan.md)):每段旁白照腳本原文,一段拆成幾個 shot、每個 shot 配什麼畫面由 Vorge 定;`status` 寫 `draft`,照第 2 條直接做,交片時列出替他定的畫面與拆法。腳本有寫錯的指令或名詞,列出來問,不自己改。
+   - 同一種片會做很多支(一套課、一個系列):第一支做完,建議用 `/vorge:formula` 把做法定成配方,之後每支只給腳本,走第 2b 條。
+   - 腳本怎麼寫、一個主題拆幾支、每支講什麼,是腳本那一方的事,Vorge 不管。
 3. **有舊的 `handoff.json`**:先讀 [handoff.md](handoff.md)。
 4. **`.vorge/` 裡有某支片的 `HANDOFF.md`**(回頭客):讀每一支的 `HANDOFF.md`。第一則訊息講做過哪幾支、各自停在哪、他上次最後說了什麼;問接著做哪一支、做新的、還是先看上次的版本。上次是他喊停的,先問要繼續還是那條路不想走了,**不要直接開工**。他否決過的做法不再提。
 5. **沒有 `.vorge/`,但有 `vorge-git/`**(換了電腦):讀 `vorge-git/README.md`,告訴他這裡有一份還原指示、我能重建哪些、哪幾樣要他再提供;問要還原還是做新的。做法在 `${CLAUDE_PLUGIN_ROOT}/skills/git/SKILL.md`。
