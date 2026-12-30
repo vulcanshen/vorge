@@ -1,138 +1,152 @@
 # Vorge
 
-讓不是工程師的人,也能在自己的產品旁邊做出影片。
+English | [繁體中文](README.zh-TW.md)
 
-Vorge 是一個 hub:它跟你討論、弄懂你要做什麼片,再幫你挑適合的工具來做。
+Not an engineer? Make videos right inside your product's repo.
 
-- **不限定哪一種片**:公司的產品 demo、自己的 side project 介紹,都可以。
-- **在你的產品裡做**:先讀懂你的產品,影片的資料放在產品自己的資料夾裡。
-- **工具由你決定裝不裝**:需要外面的工具時會先問你;你不裝,就改用別的。
-- **越用越好**:做片的經驗(去敏後、經你同意)可以送回來,變成後面的人能直接用的做法。
+Vorge is a Claude Code plugin that works as a hub: it talks with you until it understands the video you want, then helps you choose the right tools to make it.
 
-名字的由來:forge(鍛造)的 f 換成 v。
+- **Any kind of video**: a product demo for your company, an intro to your side project, and more.
+- **Made in your product's repo**: it gets to know your product first, and keeps the video's files in your product's own folder.
+- **You decide what gets installed**: when it needs a third-party tool, it asks you first. If you say no, it uses something else.
+- **Gets better with use**: with your permission, and with sensitive details stripped out, what was learned making your video can be sent back to Vorge, where it becomes a method the next person can use as is.
 
-## 狀態
+The name: forge, with the f swapped for a v.
 
-第一版剛能跑。
+## Status
 
-不安裝、直接試(在你產品的專案資料夾裡):
+This is an early first version: it has only just started working.
+
+To try it without installing, run this from your product's project folder:
 
 ```
-claude --plugin-dir <這個 repo 的路徑>
+claude --plugin-dir <path to this repo>
 ```
 
-然後打 `/vorge`。接回舊對話時(`--resume`、`-c`)要再帶一次 `--plugin-dir`。在已經開著的對話裡才掛上的話,先打 `/reload-plugins`,不然叫不到。
+Then type `/vorge`. When you resume an earlier conversation (`--resume`, `-c`), pass `--plugin-dir` again. If you load the plugin into a conversation that's already running, run `/reload-plugins` first; otherwise `/vorge` won't be found.
 
-| 指令 | 做什麼 |
+| Command | What it does |
 |---|---|
-| `/vorge` | 看一眼你的專案,聊要做什麼影片,介紹幾款做法,先給粗略預覽,再製作。做過片的專案會接著上次 |
-| `/vorge:git` | 把做片的紀錄整理成去敏過的「還原指示」放到 `vorge-git/`;要不要加進 git 由你決定 |
+| `/vorge` | Takes a look at your project, talks with you about the video you want, suggests a few ways to make it, shows a rough preview first, then makes it. If you've made a video in this project before, it picks up where you left off |
+| `/vorge:git` | Writes the production records to `vorge-git/` as "restore instructions", with sensitive details removed. Whether to commit them to git is up to you |
 
-做片的紀錄都在你專案的 `.vorge/`,不進 git。
+The production records live in your project's `.vorge/` and stay out of git.
 
-## 做一支片要多久
+## How long does it take to make a video?
 
-分兩部分看:機器乾淨地跑一遍要多久(用測試片量的),以及真的做一支片要多久(實際做片的紀錄)。兩個差很多,差在真的片子長得多、在真的環境錄影、估的長度不準要回頭改,以及等人決定的時間。
+There are two numbers: how long one clean run of the pipeline takes (measured on a test video), and how long a real video takes (from the log of an actual production). They differ a lot. Real videos are much longer and are recorded in real environments; they need rework when a length estimate is off; and they involve waiting on people's decisions.
 
-### 機器跑一遍要多久
+### One run of the pipeline
 
-用一支固定的測試片量的:段名卡、瀏覽器操作(推近、框、調暗)、終端機、背後運作的動畫、回顧卡,8 句旁白,加速 1.25 倍,加上配樂。成品 58.5 秒(原速 73 秒)。畫面是本機的假網頁和假終端機,每個步驟只跑一次,沒有重做。2026-12-23 在一台 Apple M3 Pro(11 核、36 GB)上,用 0.7.0 的工具量。
+Measured on a standard test video with section title cards, browser actions (zooming in, a highlight box, dimming the rest of the screen), a terminal segment, an animation of what happens behind the scenes, and a recap card. It has 8 lines of narration and background music, and the whole video is sped up 1.25×. The result is 58.5 seconds long (73 seconds at normal speed). What's on screen is a mock web page and a mock terminal, both running locally; each step ran once, with no redos. Measured on 2026-12-23 on an Apple M3 Pro (11 cores, 36 GB) with Vorge 0.7.0.
 
-| 步驟 | 花了多久 |
+| Step | Time |
 |---|---:|
-| 合成旁白(8 句,每句 1 個版本) | 8.8 分鐘 |
-| 量旁白每個字的時間 | 49 秒 |
-| 錄瀏覽器 | 19 秒 |
-| 錄終端機 | 29 秒 |
-| 排時間表、錄影取格、組頁面 | 2 秒 |
-| 算畫面 | 28 秒 |
-| 混旁白 | 12 秒 |
-| 整支加速 | 4 秒 |
-| 排配樂、調響度 | 5 秒 |
-| 逐句出聲檢查 | 不到 1 秒 |
-| **合計** | **約 11 分鐘** |
+| Synthesize the narration (8 lines, 1 take each) | 8.8 min |
+| Get word-level timestamps for the narration | 49 s |
+| Record the browser | 19 s |
+| Record the terminal | 29 s |
+| Build the timeline, extract frames from the recordings, assemble the pages to render | 2 s |
+| Render the picture | 28 s |
+| Mix in the narration | 12 s |
+| Speed up the whole video | 4 s |
+| Add music, normalize loudness | 5 s |
+| Check that every narration line is audible | under 1 s |
+| **Total** | **about 11 min** |
 
-- 合成旁白佔了快八成。在這台機器上只用 CPU,8 句各合成 1 次共 527 秒,念出來共 65 秒,平均念出 1 秒要合成 8.1 秒。其中 2 句合成時剛好有別的重工作同時在跑,拖到 85、92 秒(其他的 54～70 秒);扣掉這 2 句,念出 1 秒要合成 7.2 秒,合成旁白約 7.7 分鐘。
-- 合成旁白以外的步驟合計約 2.5 分鐘。
-- 這是 0.8.0 起的預設:每句 1 個版本、不聽寫打分、不做整片聽寫。0.7.2 以前的預設每句做 2 個版本、聽寫打分挑一個、最後整片聽寫,同一支測試片約 22 分鐘(合成 17.4 分鐘、打分 91 秒、整片聽寫 25 秒);上面的合成時間取的是同一次測量裡每句第 1 個版本。
-- 這張表只算機器在跑的時間。跟你討論內容、寫稿、你看片給意見、Claude 想事情的時間,以及改了東西再跑一次,都沒算進去。
-- 測試片每一段操作都很短,錄影只要幾十秒;真的片子要操作的步驟多,錄影會久很多。
-- 測試片的框沒有提示音;真的片子每個框都有提示音,要多一步。
-- 在你自己的機器上量:見 [`skills/vorge/tools/bench`](skills/vorge/tools/bench/README.md)。
+- Narration synthesis took almost 80% of the time. On this machine it runs on the CPU only. Synthesizing all 8 lines once took 527 seconds in total for 65 seconds of speech: an average of 8.1 seconds of synthesis per second of speech.
+  - Two lines happened to be synthesized while another heavy job was running, and took 85 and 92 seconds (the others took 54–70). Excluding those two, the rate is 7.2 seconds per second of speech, which would put the narration at about 7.7 minutes.
+- Everything other than narration synthesis took about 2.5 minutes in total.
+- The test used the defaults introduced in 0.8.0: one take (one synthesis attempt) per line, no transcribe-and-score (using speech recognition to check each take against the script), and no transcription of the whole video.
+  - Up to 0.7.2, the default made 2 takes per line, transcribed and scored them to pick one, and transcribed the whole video at the end. The same test video took about 22 minutes that way (17.4 min of synthesis, 91 s of scoring, 25 s of whole-video transcription).
+  - The synthesis time in the table is the first take of each line from that 22-minute run.
+- The table counts machine time only. It leaves out talking through the content with you, writing the script, your time watching the video and giving feedback, Claude's thinking time, and reruns after changes.
+- Every action in the test video is short, so recording takes only tens of seconds. A real video has many more steps to perform, so recording takes much longer.
+- The test video's highlight boxes have no sound effects. In a real video every box gets one, which adds a step.
+- To measure on your own machine, see [`skills/vorge/tools/bench`](skills/vorge/tools/bench/README.md).
 
-### 真的做一支片要多久
+### Making a real video
 
-一個實際的例子:一支功能說明片,成品 10 分 4 秒(原速 12 分 35 秒,加速 1.25 倍),59 句旁白、念出來 684 秒,最後用的錄影 9 段、共 584 秒。跟上面同一台機器,旁白在本機只用 CPU 合成,用 0.7.1 的工具,2026-12-23 量的。
+A real example: a feature walkthrough that runs 10 min 4 s (12 min 35 s at normal speed, sped up 1.25×). It has 59 narration lines totaling 684 seconds of speech, and the final video uses 9 recordings totaling 584 seconds. Same machine as above, with the narration synthesized locally on the CPU only, using Vorge 0.7.1, measured on 2026-12-23. The narration is in Chinese.
 
-- 整支從頭重做:每一句都重新合成,每一段都重新錄。稿子和錄影腳本是前一版寫好的,這次只改了幾句;從零寫稿、寫錄影腳本的時間不在這裡。
-- 照一份配方做,做法跟 0.8.0 起的 Vorge 預設一樣:每句只合成 1 次、不挑版本、不做整片聽寫(只做逐句出聲檢查);錄影和合成分開跑,不同時跑。
+- Everything was redone: every line synthesized again, every segment recorded again. The narration script and the recording scripts (which drive the browser and the terminal) were carried over from the previous cut with only a few lines changed, so writing them from scratch isn't included here.
+- It was made with a formula (a saved set of rules for one series of videos) that uses the same settings as Vorge's defaults since 0.8.0: each line synthesized once, no choosing between takes, and no whole-video transcription (only the check that every narration line is audible). Recording and synthesis ran separately, never at the same time.
 
-**從開工到交片 3 小時 34 分鐘**,其中 34 分鐘在等人決定;扣掉這段,做片本身 3 小時。
+**3 h 34 min from start to delivery**, including 34 minutes of waiting on people. The actual production took 3 hours.
 
-| 項目 | 是誰的步驟 | 花了多久 |
+| Item | Belongs to | Time |
 |---|---|---:|
-| 合成旁白(59 句拆成 97 段,每段 1 次;改稿後重念 2 段) | 配方 | 1 小時 39 分 53 秒 |
-| 配方的其他步驟(量逐字時間、寫交片說明、估的長度沒過時改稿等) | 配方 | 22 分 5 秒 |
-| 錄影(重設示範環境、錄瀏覽器與終端機、看錄影最後一格) | Vorge | 25 分 34 秒 |
-| 合片(排時間表、提示音、算畫面、混音、抽格、加速、配樂) | Vorge | 12 分 41 秒 |
-| 可行性檢查(先用估的旁白長度排一次時間表)、查沒過的原因 | Vorge | 5 分 31 秒 |
-| 收工檢查 | Vorge | 40 秒 |
-| 這支片自己的程式改成新做法 | 這支片 | 2 分 38 秒 |
-| 等人決定(2 次)、代理停下等叫回(1 次) | — | 34 分 23 秒 |
-| 沒記到的空檔(兩步之間看結果、下指令) | — | 10 分 43 秒 |
-| **合計** | | **3 小時 34 分 8 秒** |
+| Synthesize the narration (59 lines split into 97 pieces, 1 take each; 2 pieces synthesized again after a script change) | Formula | 1 h 39 min 53 s |
+| The formula's other steps (word-level timestamps, writing handoff notes, rewriting lines that didn't fit their estimated length, etc.) | Formula | 22 min 5 s |
+| Recording (resetting the demo environment, recording the browser and the terminal, checking the last frame of each recording) | Vorge | 25 min 34 s |
+| Assembly (timeline, sound effects, rendering, mixing, frame checks, speed-up, music) | Vorge | 12 min 41 s |
+| Feasibility check (a first timeline built from estimated narration lengths), and figuring out why it failed | Vorge | 5 min 31 s |
+| Final checks | Vorge | 40 s |
+| Updating this video's own scripts to the new workflow | This video | 2 min 38 s |
+| Waiting on people's decisions (twice), and an agent that stopped and sat idle until it was resumed (once) | — | 34 min 23 s |
+| Untracked gaps (looking at results and giving instructions between steps) | — | 10 min 43 s |
+| **Total** | | **3 h 34 min 8 s** |
 
-- 合成旁白佔了將近一半。99 次合成共 5941 秒,念出來 695 秒,平均念出 1 秒要合成 8.6 秒。參考錄音越長越慢:同一台機器、沒有別的工作在跑,參考錄音 26.5、26.6 秒的兩組,念出 1 秒平均要 13 秒(最慢 17 秒);參考 14.6、17.6 秒的兩組平均約 7 秒(6～10 秒)。大約是參考錄音秒數的一半,測試片(參考 15.4 秒、7.2～7.8 秒)也是。
-- 錄影腳本一共跑了 13 次。
-  - 瀏覽器的部分重錄了一輪(約 14 分鐘):錄影前沒照目前的稿重產標記表,第一輪用到上一版留下的表。只有重做舊片才會遇到;0.7.2 起 build.md 寫明重做時要照這一版的稿重產。
-  - 終端機補錄 3 次、4 段,都是錄影腳本寫死的等待秒數比指令實際跑的短。改成等畫面出現該有的字再往下,就不會這樣。
-- 可行性檢查照每秒 4 個字估旁白長度。平均是準的(實際每秒 3.9 個字),但一句一句差很多,兩頭都有落差:估的沒過、實際旁白過了 3 處;估的過了、實際沒過 2 處。所以合成完又改了一輪(改一句稿重念、補錄一段終端機、重排時間表),約 10 分鐘。
-- 等人決定的兩次:估的長度沒過要怎麼處理(11 分鐘)、要不要整段重錄(22 分鐘)。
-- 用 0.7.2 以前的預設(每句 2 個版本、聽寫打分、整片聽寫)做同一支片,推估要多約 2 小時:每句 2 個版本,合成多一倍(約 1 小時 40 分);聽寫打分約 15 分;整片聽寫約 4 分。這是照測試片的比例推的,沒量過;被標出來的句子還要人判斷、補念,也不在裡面。
-- 這是一版的時間。人看完成品、寫意見的時間不在表裡;一支片通常要改好幾版才定案。小改版還沒用現在的做法量過。
+- Narration synthesis took almost half the total time. 99 synthesis runs (97 pieces plus 2 redone) took 5,941 seconds for 695 seconds of speech: an average of 8.6 seconds per second of speech.
+  - The longer the reference recording (the voice sample the synthesizer imitates), the slower it is. On the same machine with nothing else running, the two groups of lines that used 26.5- and 26.6-second references averaged 13 seconds per second of speech (17 at the slowest). The two groups with 14.6- and 17.6-second references averaged about 7 (6–10).
+  - In other words, synthesis time per second of speech ≈ reference length ÷ 2. The test video fits the same pattern (a 15.4-second reference, 7.2–7.8 seconds).
+- The recording scripts ran 13 times in total.
+  - The browser part was recorded again in full (about 14 minutes). The highlight table (where each box goes and when) wasn't regenerated from the current script before recording, so the first pass used the table left over from the previous cut. This only happens when redoing an old video; since 0.7.2, build.md says to regenerate it from the current script when you redo one.
+  - The terminal needed 3 extra recordings covering 4 segments. Each time, a wait hard-coded in the recording script was shorter than the command actually took. Waiting until the expected text appears on screen before moving on avoids this.
+- The feasibility check estimates narration length at 4 Chinese characters per second. On average that's accurate (the real rate was 3.9), but single lines vary a lot, in both directions: 3 segments that didn't fit by the estimate fit fine with the real narration, and 2 that fit by the estimate didn't. So after synthesis there was another round of changes (one line rewritten and synthesized again, one terminal segment recorded again, the timeline rebuilt), which took about 10 minutes.
+- The two decisions we waited on: what to do about the failed length estimate (11 minutes), and whether to record a whole segment again (22 minutes).
+- With the defaults up to 0.7.2 (2 takes per line, transcribe-and-score, whole-video transcription), the same video would have taken an estimated 2 hours more: an extra 1 h 40 min of synthesis for the second take, about 15 min of scoring, and about 4 min of whole-video transcription. This is extrapolated from the test video's proportions, not measured. It also leaves out the time a person would spend reviewing flagged lines and having them synthesized again.
+- These times are for a single cut. The time for a person to watch the result and write feedback isn't in the table, and a video usually goes through several cuts before it's final. Small revisions haven't been measured with the current workflow yet.
 
-從這份紀錄整理出來、可以拿來估自己片子的數字(只有一支片的紀錄):
+Rules of thumb from this log for estimating your own video (based on a single video, so treat them as rough):
 
-| 步驟 | 跟什麼成正比 | 大約多久 |
+| Step | Scales with | Roughly |
 |---|---|---|
-| 合成旁白 | 旁白秒數 × 每句做幾個版本 × 參考錄音秒數 | 念出 1 秒約要參考錄音秒數的一半:參考 15 秒約 7 秒,26 秒約 13 秒 |
-| 量旁白每個字的時間 | 旁白秒數 | 每分鐘旁白約 31 秒 |
-| 錄影 | 錄下來的長度 | 錄一輪約是錄下來長度的 1.5 倍(含重設示範環境、看最後一格、補錄一段) |
-| 排時間表到算完畫面 | 原速片長 | 每分鐘約 33 秒,其中算畫面約 24 秒 |
-| 混旁白 | 原速片長 | 每分鐘約 18 秒 |
-| 加速、排配樂 | 原速片長 | 每分鐘約 8 秒 |
-| 抽格檢查、逐句出聲檢查 | 每一版一次 | 十幾秒 |
-| 整片聽寫(預設不做,要另外跑才有) | 成品片長 | 每分鐘約 25 秒(測試片量的) |
-| 收工檢查 | 每一版一次 | 機器跑不到 1 分鐘;加上看改過的場的抽格,約 4 分鐘 |
-| 交片說明 | 每一版一次 | 約 7 分鐘 |
-| 配方規定的步驟 | 看配方 | 上面那份配方,合成以外約 22 分鐘 |
+| Synthesize the narration | seconds of narration × takes per line × reference length | synthesis time per second of speech ≈ reference length ÷ 2: about 7 s with a 15-second reference, about 13 s with a 26-second one |
+| Word-level timestamps | seconds of narration | about 31 s per minute of narration |
+| Recording | recorded length | one pass takes about 1.5× the recorded length (including resetting the demo environment, checking the last frame, and one re-take) |
+| Timeline building through rendering | video length at normal speed | about 33 s per minute, about 24 s of it rendering |
+| Mixing in the narration | video length at normal speed | about 18 s per minute |
+| Speed-up and music | video length at normal speed | about 8 s per minute |
+| Frame checks, check that every narration line is audible | once per cut | 10–20 seconds |
+| Whole-video transcription (off by default; only if you run it separately) | finished length | about 25 s per minute (measured on the test video) |
+| Final checks | once per cut | under 1 min of machine time; about 4 min including looking at frames from the scenes that changed |
+| Handoff notes | once per cut | about 7 min |
+| Steps the formula requires | depends on the formula | for the formula above, about 22 min, not counting synthesis |
 
-- 例:旁白 10 分鐘、參考錄音 15 秒、每句 1 個版本,光合成旁白就要 600 × 7 ≈ 70 分鐘;每句 2 個版本約 140 分鐘;參考錄音 26 秒的話再多將近一倍。合成的倍數只有一台機器(上面那台)、一套合成模型的紀錄。
-- 重的工作不要同時跑。同一台機器同時跑別的重工作(語音辨識、算畫面、一邊錄影)時,合成會慢約 1.5 倍;一邊合成一邊錄影時,錄影裡等產品回應的步驟也慢了 2～4 成。所以各列是一段接一段做,總時間就是相加;上面這支片就是這樣做的。
-- 合成旁白還能再快的兩個做法(上面那支片沒用,還沒拿整支片從頭量過):
-  - 參考錄音剪短:同一位講者的參考從 26.5 秒剪到 12 秒,本人盲聽 5 句,聽不出差別;合成時間約剩一半,跟上表「參考錄音秒數的一半」對得上。只試聽過這一次。
-  - 同時開幾個合成程式:一句的時間大多花在一個接一個產生聲音,給它更多核心也不會變快(4 核跟 8 核一樣),所以改成 3 個程式各用 3 核同時念。8 句整批 397 秒,一句一句念約 540 秒(都含載入模型),快約 1.3 倍;句子多時會再快一點。這是合成自己分開跑,跟上一條說的「別的重工作」不同。
-  - 試過、比較慢的:改用 Mac 的 GPU(2026-12-24,同一台 M3 Pro,同一句念出約 9 秒、同一個種子,各跑一次)。CPU 共 85.5 秒,GPU 共 232.3 秒。慢在一個接一個產生聲音那一段(CPU 58.6 秒、GPU 206.1 秒):每一步的計算很小,GPU 每一步的開銷反而更大。後面轉成頻譜那一段 GPU 快約 4 秒,整體省不到什麼,所以沒有改。
-- 沒量過、也沒列進去的:從零寫稿、寫錄影腳本、跟人談內容;第一次在真的環境登入、準備示範資料。
-- 一次性的準備也不在表裡:第一次用某個人的聲音做旁白,要寫參考稿、請本人錄音、處理錄音;之後遇到沒念過的英文詞,要先試念,念不準就補錄參考。配樂第一次也要先有一段錄音。
-- 跟測試片比(原速每分鐘):算畫面差不多,測試片約 23 秒、真片約 24 秒。合成旁白測試片扣掉干擾後念出 1 秒要 7.2 秒、真片 8.6 秒,差在參考錄音的長度。混旁白測試片約 10 秒、真片約 18 秒,原因還沒查。排時間表(含錄影取格、組頁面)測試片 2 秒、真片 91 秒:真片的瀏覽器錄影是 3600×1680 的截圖、共 2,568 張(約 736 MB),測試片是 1440×672、17 張。
+- Example: with 10 minutes of narration, a 15-second reference, and 1 take per line, synthesis alone takes 600 s × 7 = 4,200 s ≈ 70 minutes; with 2 takes per line, about 140 minutes. With a 26-second reference, nearly double each of those (about 130 and 260 minutes). These synthesis ratios come from just one machine (the one above) and one synthesis model.
+- Don't run heavy jobs at the same time. When the same machine runs another heavy job alongside (speech recognition, rendering, recording), synthesis is about 1.5× slower; and when synthesizing while recording, the steps in the recording that wait for the product to respond were also 20–40% slower. So run the steps one at a time: the total is then just the sum of the rows, which is how the video above was made.
+- Two ways to make synthesis faster (not used for the video above, and not yet measured on a full video):
+  - A shorter reference recording: one speaker's reference was trimmed from 26.5 to 12 seconds. The speaker did a blind listening test on 5 lines and couldn't hear a difference, and synthesis took about half the time, which matches "reference length ÷ 2" in the table above. This rests on a single listening test.
+  - Several synthesis processes at once: most of a line's time goes into generating audio step by step (each step depends on the last), so more cores don't help (4 cores are as fast as 8). Instead, run 3 processes with 3 cores each. A batch of 8 lines took 397 seconds, compared with about 540 seconds one line at a time (both including loading the model), about 1.3× faster; with more lines it gets a little faster still. This splits up synthesis's own work, so it isn't the competing heavy job warned about above.
+- Tried, and slower: the Mac's GPU (2026-12-24, the same M3 Pro, the same line of about 9 seconds of speech with the same seed, one run each). It took 85.5 seconds in total on the CPU and 232.3 seconds on the GPU. The slow part is generating audio step by step (CPU 58.6 s, GPU 206.1 s): each step is a tiny calculation, and the GPU's per-step overhead outweighs it. The GPU was about 4 seconds faster at the later spectrogram stage, which saves next to nothing overall, so it wasn't adopted.
+- Not measured or listed: writing the script and recording scripts from scratch, talking through the content with people, logging in to a real environment for the first time, and preparing demo data for the first time.
+- One-time preparation isn't in the tables either:
+  - The first time someone's voice is used for narration, a reference script has to be written, that person has to record it, and the recording has to be processed.
+  - After that, any English word in the Chinese narration that the voice hasn't said before needs a trial read; if it doesn't come out right, an extra reference recording.
+  - The first time, you also need a music recording to work from.
+- Compared with the test video (per minute at normal speed):
+  - Rendering is about the same: about 23 s for the test video and 24 s for the real one.
+  - Synthesis takes 7.2 seconds per second of speech for the test video (excluding the two slowed-down lines) and 8.6 for the real one; the difference comes from the reference length.
+  - Mixing in the narration takes about 10 s for the test video and about 18 s for the real one; we haven't looked into why.
+  - Building the timeline (including extracting frames from the recordings and assembling the pages) takes 2 s for the test video and 91 s for the real one. The real video's browser recordings are 3600×1680 screenshots, 2,568 of them (about 736 MB), while the test video has only 17, at 1440×672.
 
-## 結構
+## Structure
 
 ```
-.claude-plugin/    plugin 的設定
-skills/vorge/      做片的流程、成員(零件)、工具、做法清單(`playbooks/`)
-skills/formula/    建立與修改配方
-.vorge/            只在本機、不進 git
+.claude-plugin/    plugin settings
+skills/vorge/      the video-making workflow, reusable parts (members), tools, playbooks
+skills/formula/    creating and editing formulas
+.vorge/            local only, not in git
 ```
 
-## 檔案會放在哪
+## Where files go
 
-| 位置 | 放什麼 |
+| Location | What goes there |
 |---|---|
-| `~/.vorge/` | 你同意安裝的工具,只裝一份,所有產品共用 |
-| `<你的產品>/.vorge/` | 這個產品的影片資料,不會進 git |
+| `~/.vorge/` | Tools you've agreed to install, installed once and shared by all your products |
+| `<your product>/.vorge/` | This product's video files, never added to git |
 
-## 授權
+## License
 
-GPL3。
+GPL-3.0.
