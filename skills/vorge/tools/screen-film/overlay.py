@@ -5,6 +5,7 @@
     s = overlay.Shot("s1", track, video="assets/s1.mp4", width=1840, start=0)   # track 是 resample.py 寫的那份
     s.look(frame, zoom, x, y)                 # 鏡頭在這一格要到位(x、y 是頁面的像素;不給就是正中間)
     s.outline(a, b, s.box("saved"))           # 從第 a 格到第 b 格框住一塊並把周圍調暗;spot=False 只框不暗
+    s.together(a, b, [box1, box2], [line])    # 幾樣屬於同一件事的東西一起框、一起亮(共用一層調暗),線沿著頁面上的圖描
     s.cover(a, b, box, "已輸入")              # 從第 a 格到第 b 格用一塊不透明的牌子蓋住一塊(打密碼的欄位):不淡入淡出,整段蓋著
     html = s.html()                           # 放進你的版面裡一個 overflow:hidden、寬 width 的容器
     頁面上:<style>overlay.CSS</style>,<script>overlay.JS</script>,
@@ -14,6 +15,7 @@
 點擊圈 18 格內從 0.3 倍放大到 1.6 倍並淡出;游標在點擊前 3 格到後 7 格縮小 22%,並抵銷鏡頭的放大。
 """
 import json
+import math
 
 CSS = """
 .vo-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -22,6 +24,8 @@ CSS = """
 .vo-ol { position: absolute; opacity: 0; overflow: visible; }
 .vo-ol rect { fill: none; stroke: var(--accent, #2f5fe0); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
 .vo-spot { position: absolute; border-radius: 12px; box-shadow: 0 0 0 4000px rgba(12, 17, 30, 0.55); opacity: 0; }
+.vo-hl { position: absolute; left: 0; top: 0; opacity: 0; overflow: visible; }
+.vo-hl .vo-draw { stroke: var(--accent, #2f5fe0); fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
 .vo-cover { position: absolute; display: none; align-items: center; padding-left: 14px; box-sizing: border-box; border-radius: 6px; background: #2a2f3a; color: #9aa3b2; font: 500 20px sans-serif; }
 .vo-rp { position: absolute; width: 80px; height: 80px; border-radius: 50%; border: 5px solid var(--accent, #2f5fe0); opacity: 0; }
 .vo-cur { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -125,6 +129,55 @@ class Shot:
         self.ov.append(f'<svg id="{oid}" class="vo-ol" style="left:{x:.1f}px;top:{y:.1f}px" width="{w:.1f}" height="{h:.1f}">'
                        f'<rect x="3" y="3" width="{w - 6:.1f}" height="{h - 6:.1f}" rx="10" pathLength="1"/></svg>')
         self.ol.append([oid, a, b, 1 if spot else 0, b if spot_to is None else spot_to])
+
+    def together(self, a, b, boxes=(), lines=(), pad=8):
+        """幾樣屬於同一件事的東西從第 a 格到第 b 格一起標(設定檔的一段、圖上它設定的那一塊、整條線):
+        共用一層調暗、每樣各挖一個洞,框和線同時畫出來。outline() 每個框各一層調暗,兩個同時亮會互相壓暗。
+        boxes:頁面像素 (x, y, w, h),例如 s.box("route")。
+        lines:頁面上一張 SVG 圖裡的線,每條一個 dict,座標用那張 SVG 自己的單位(錄的時候在頁面上讀,記進紀錄):
+            "d":這條線的每一段 path 的 d;"matrix":那張 SVG 的 getScreenCTM() [a, b, c, d, e, f];
+            "arrow":箭頭的 d(可省);"gaps":[[cx, cy, r], …] 線上蓋著的小圖示,畫出來的線在那裡斷開(可省)。
+        鏡頭的檢查(problems)只算 boxes 的範圍,線有沒有在鏡頭裡要看抽格。見 elements/several-things-lit-together-one-dim.md。"""
+        oid, k = f"{self.id}-ol{len(self.ol)}", self.k
+        holes, marks, gaps, xs, ys = [], [], [], [], []
+        for box in boxes:
+            x, y, w, h = (v * k for v in box)
+            x, y, w, h = x - pad, y - pad, w + pad * 2, h + pad * 2
+            x0, y0, x1, y1 = max(EDGE, x), max(EDGE, y), min(self.w - EDGE, x + w), min(self.h - EDGE, y + h)
+            x, y, w, h = x0, y0, x1 - x0, y1 - y0
+            xs += [x, x + w]
+            ys += [y, y + h]
+            holes.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10"/>')
+            marks.append(f'<rect x="{x + 2.5:.1f}" y="{y + 2.5:.1f}" width="{w - 5:.1f}" height="{h - 5:.1f}" rx="9" '
+                         f'stroke-width="5" pathLength="1"/>')
+        for ln in lines:
+            m = ln["matrix"]
+            z = k * math.hypot(m[0], m[1])   # 這張 SVG 的一個單位,在版面上是幾點
+            move = f'transform="scale({k:g}) matrix({" ".join(f"{v:g}" for v in m)})"'
+
+            def path(width):
+                return "".join(f'<path d="{d}" stroke-width="{width / z:.2f}" pathLength="1"/>' for d in ln["d"])
+            rings = "".join(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/>' for cx, cy, r in ln.get("gaps", ()))
+            arrow = ln.get("arrow")
+            holes.append(f'<g {move}><g fill="none" stroke="#000">{path(16)}</g>{rings}'
+                         + (f'<path d="{arrow}" fill="#000" stroke="#000" stroke-width="{6 / z:.2f}"/>' if arrow else "")
+                         + "</g>")
+            marks.append(f'<g {move}>{path(6)}'
+                         + (f'<path d="{arrow}" style="fill: var(--accent, #2f5fe0); stroke: none"/>' if arrow else "")
+                         + "</g>")
+            if rings:
+                gaps.append(f"<g {move}>{rings}</g>")
+        size = f'width="{self.w:.1f}" height="{self.h:.1f}"'
+        area = f'maskUnits="userSpaceOnUse" x="0" y="0" {size}'
+        full = f'<rect {size} fill='
+        self.ov_back.append(f'<svg id="{oid}s" class="vo-hl" {size}><mask id="{oid}m" {area}>{full}"#fff"/>{"".join(holes)}</mask>'
+                            f'{full}"rgba(12, 17, 30, 0.55)" mask="url(#{oid}m)"/></svg>')
+        # 第一個子元素是要描的那一組:JS 對它設 strokeDashoffset(跟 outline 的框一樣 16 格畫完)
+        self.ov.append(f'<svg id="{oid}" class="vo-hl" {size}><g class="vo-draw" mask="url(#{oid}g)">{"".join(marks)}</g>'
+                       f'<mask id="{oid}g" {area}>{full}"#fff"/>{"".join(gaps)}</mask></svg>')
+        self.ol.append([oid, a, b, 1, b])
+        if xs:
+            self.ol_box = getattr(self, "ol_box", []) + [(a, b, min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))]
 
     def secrets(self):
         """錄的時候用 type(字, {secret: true}) 打的每一段:(開始的格, 下一個標記的格)。蓋哪一塊要自己給(那個欄位的框)。"""
