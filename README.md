@@ -1,5 +1,7 @@
 # Vorge
 
+<p align="center"><img src="docs/icon.svg" width="128" alt="Vorge icon" /></p>
+
 English | [繁體中文](README.zh-TW.md)
 
 Not an engineer? Make videos right inside your product's repo.

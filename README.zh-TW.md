@@ -1,5 +1,7 @@
 # Vorge
 
+<p align="center"><img src="docs/icon.svg" width="128" alt="Vorge 圖示" /></p>
+
 [English](README.md) | 繁體中文
 
 讓不是工程師的人,也能在自己的產品旁邊做出影片。
